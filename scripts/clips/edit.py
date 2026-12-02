@@ -28,8 +28,8 @@ MAX_ZOOM = 2.4
 # A camera move takes MOVE_MIN..MOVE_MAX seconds of the clip, more for a
 # bigger change of zoom or place. Times are the clip's, not the recording's,
 # so fast forward does not make a move fast.
-MOVE_MIN, MOVE_MAX = 1.0, 2.0
-HOLD = 0.6          # at least this still after a move, before the next one
+MOVE_MIN, MOVE_MAX = 0.8, 1.6
+HOLD = 0.5          # at least this still after a move, before the next one
 RAMP = 0.5          # seconds to speed up from 1x to 8x (and back)
 LOOP_FADE = 0.6     # the end fades into the first frame: the clip loops
 
@@ -100,7 +100,7 @@ def main(src, out_mp4, out_jpg):
         dz = abs(math.log(b[2] / a[2]))
         view = math.hypot(vw / min(a[2], b[2]), vh / min(a[2], b[2]))
         way = math.hypot(b[0] - a[0], b[1] - a[1]) / view
-        return max(MOVE_MIN, min(MOVE_MAX, MOVE_MIN + 0.9 * dz + 0.8 * way))
+        return max(MOVE_MIN, min(MOVE_MAX, MOVE_MIN + 0.7 * dz + 0.6 * way))
 
     def lerp(a, b, x):
         # Zoom in log scale: the picture grows at an even pace.

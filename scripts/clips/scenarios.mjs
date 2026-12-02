@@ -8,7 +8,7 @@ const wait = (page, ms) => page.waitForTimeout(ms);
 /** Moves the pointer to the middle of a locator in small steps, then clicks. */
 const mouseAt = new WeakMap();
 
-export async function point(page, locator, { click = true, pause = 350 } = {}) {
+export async function point(page, locator, { click = true, pause = 250 } = {}) {
   await locator.waitFor({ state: 'visible' });
   const box = await locator.boundingBox();
   const to = [box.x + box.width / 2, box.y + box.height / 2];
@@ -16,7 +16,7 @@ export async function point(page, locator, { click = true, pause = 350 } = {}) {
   // longer for a longer way.
   const from = mouseAt.get(page) ?? [to[0] - 120, to[1] + 80];
   const way = Math.hypot(to[0] - from[0], to[1] - from[1]);
-  const ms = Math.min(1100, 350 + way * 0.6);
+  const ms = Math.min(850, 280 + way * 0.5);
   const steps = Math.max(8, Math.round(ms / 16));
   for (let i = 1; i <= steps; i++) {
     const x = i / steps;
@@ -262,20 +262,20 @@ export const scenarios = {
     async run(page, cam) {
       // The plan, then close to its head with the Termín button. Each
       // camera move takes 1-2 s: wait until it is done before acting.
-      await wait(page, 1500);
+      await wait(page, 1200);
       await cam.focus([230, 10, 480, 240], { zoom: 2.2 });
-      await wait(page, 2200);
+      await wait(page, 1700);
       await point(page, page.getByTestId('plan-reschedule'));
       const dialog = page.getByTestId('reschedule-dialog');
       await dialog.waitFor();
       await wait(page, 300);
       const db = await dialog.boundingBox();
       await cam.focus([db.x, db.y, db.width, 330], { zoom: 2 });
-      await wait(page, 2000);
+      await wait(page, 1500);
       await point(page, dialog.getByText('Sobota', { exact: true }));
-      await wait(page, 700);
+      await wait(page, 500);
       await cam.focus(page.getByTestId('reschedule-search'), { zoom: 2, pad: 160 });
-      await wait(page, 1200);
+      await wait(page, 1000);
       await point(page, page.getByTestId('reschedule-search'));
       // The search: the plan's transport cards, fast forward.
       await cam.focus([230, 200, 480, 520], { zoom: 1.7 });
@@ -284,15 +284,15 @@ export const scenarios = {
       for (let i = 0; i < 60 && (await page.getByText('Hledám spoje').count()); i++) await wait(page, 250);
       cam.speed(1);
       // The result: all tags first, then close to the connection to check.
-      await wait(page, 1700);
+      await wait(page, 1400);
       const confirm = page.getByRole('button', { name: 'Potvrdit' }).first();
       const cb = await confirm.boundingBox();
       await cam.focus([230, cb.y - 230, 480, cb.height + 250], { zoom: 2 });
-      await wait(page, 2600);
+      await wait(page, 2100);
       await point(page, confirm);
-      await wait(page, 1500);
+      await wait(page, 1300);
       cam.wide();
-      await wait(page, 3200);
+      await wait(page, 2700);
     },
   },
 

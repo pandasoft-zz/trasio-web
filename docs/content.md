@@ -100,11 +100,11 @@ Rules for a good edited clip:
 
 - **One story.** Start wide (where we are), go close to each step, end wide
   on the result. The end fades into the first frame, so the loop has no jump.
-- **Slow, smooth camera.** A move takes 1–2 s of the clip, longer for a
+- **Slow, smooth camera.** A move takes 0.8–1.6 s of the clip, longer for a
   bigger change, with soft start and stop; zoom changes at an even pace.
   Fast forward does not make a move faster: moves use the clip's time.
 - **Still before acting.** After `cam.focus` wait until the move is done
-  (about 2 s) before the next click or move. `edit.py` warns when a move is
+  (about 1.5 s) before the next click or move. `edit.py` warns when a move is
   cut by the next one; then wait longer in the scenario.
 - **The click is in the shot.** Focus on a box that holds both the thing to
   read and the button the pointer goes to.
