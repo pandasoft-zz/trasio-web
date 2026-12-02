@@ -9,7 +9,8 @@ screencast frames and edit.json:
     {"viewport": [w, h], "scale": 2, "frames": [[file, t], ...], "end": t,
      "events": [{"t": .., "type": "focus", "box": [x, y, w, h], "zoom": 2},
                 {"t": .., "type": "wide"},
-                {"t": .., "type": "speed", "factor": 4}, ...]}
+                {"t": .., "type": "speed", "factor": 8},
+                {"t": .., "type": "poster"}, ...]}
 
 Boxes are CSS pixels; times are seconds (the screencast clock).
 """
@@ -143,6 +144,9 @@ def main(src, out_mp4, out_jpg):
     fi, loaded, img = 0, None, None
     poster = first = None
     fade_from = n_out - round(LOOP_FADE * FPS)
+    # The poster: where the scenario said (cam.poster()), else a share of the clip.
+    marks = [e['t'] for e in events if e['type'] == 'poster']
+    poster_at = bisect.bisect_left(times, marks[0]) if marks else n_out * spec.get('poster', 0.6)
     for n, s in enumerate(times):
         while fi + 1 < len(frames) and frames[fi + 1][1] <= s:
             fi += 1
@@ -157,7 +161,7 @@ def main(src, out_mp4, out_jpg):
         if n >= fade_from:
             frame = Image.blend(frame, first, ease((n - fade_from + 1) / (n_out - fade_from)))
         ff.stdin.write(frame.tobytes())
-        if poster is None and n >= n_out * spec.get('poster', 0.6):
+        if poster is None and n >= poster_at:
             poster = frame
     ff.stdin.close()
     ff.wait()

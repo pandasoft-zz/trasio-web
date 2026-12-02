@@ -1,6 +1,8 @@
-// What each clip shows. A scenario: { about, run(page), setup?(page),
-// viewport?, signIn?, speed?, poster? (0..1, which frame), outWidth?, crf? }.
-// The app is the stage (test data, Czech UI). Keep a clip 6–15 s long.
+// What each clip shows. A scenario: { about, run(page, cam), setup?(page),
+// cleanup?(page), viewport?, signIn?, camera?, crop?, speed?, poster? (0..1),
+// outWidth?, crf? }. With `camera: true` the clip is edited (edit.py): see the
+// rules in docs/content.md. The app is the stage (test data, Czech UI).
+// Keep a clip about 15–25 s long.
 export const APP = 'https://trasio-stage.pandasoft.cz';
 
 const wait = (page, ms) => page.waitForTimeout(ms);
@@ -56,7 +58,7 @@ const BABI_LOM = { to: '49.3051312,16.5761456', toLabel: 'rozhledna Babí lom' }
 export const scenarios = {
   journeys: {
     about: 'Journey from Brno to the Babí lom tower: walking at the end, results on the map',
-    crop: { x: 216, y: 0, w: 720, h: 750 },
+    camera: true,
     async setup(page) {
       const q = new URLSearchParams({ ...BABI_LOM, date: nextDay(6), time: '08:00' });
       await page.goto(`${APP}/connections?${q}`);
@@ -64,44 +66,68 @@ export const scenarios = {
       await wait(page, 2500);
       await placesOff(page);
       await page.getByRole('button', { name: 'Sbalit filtr' }).click().catch(() => {});
+      // The hint "Odkud i Kam jsou vyplněné" covers the map.
+      await page.addStyleTag({ content: '[data-testid=connections-map-chip]{display:none!important}' });
       await wait(page, 800);
     },
-    async run(page) {
-      await wait(page, 700);
+    async run(page, cam) {
+      // Wide, then close to the form: from Brno, to the tower, Saturday.
+      await wait(page, 1000);
+      await cam.focus(page.getByTestId('connections-form'), { zoom: 2 });
+      await wait(page, 1600);
       await type(page, page.getByTestId('connections-from'), 'Brno, hlavní');
       const first = page.locator('[data-testid^="connections-from-suggestion-"]').first();
       await first.waitFor();
       await wait(page, 500);
       await point(page, first);
-      await wait(page, 600);
+      await wait(page, 500);
       await point(page, page.getByTestId('connections-search'));
+      cam.speed(8);
       await page.getByTestId('connections-journey-0').waitFor({ timeout: 20000 });
-      await wait(page, 2500);
+      cam.speed(1);
+      // The results, then a journey: its walk to the tower on the map.
+      await wait(page, 300);
+      await cam.focus([216, 331, 452, 420], { zoom: 1.7 });
+      await wait(page, 2200);
+      cam.poster();
       await point(page, page.getByTestId('connections-journey-1'));
-      await wait(page, 3000);
+      await wait(page, 700);
+      cam.wide();
+      await wait(page, 3200);
     },
   },
 
   places: {
     about: 'Places: search, a place with its photo, links and "Spojení sem"',
-    crop: { x: 440, y: 0, w: 760, h: 750 },
+    camera: true,
     async setup(page) {
       await page.goto(`${APP}/places`);
       await page.getByTestId('places-page').waitFor();
       await wait(page, 2500);
     },
-    async run(page) {
-      await wait(page, 600);
+    async run(page, cam) {
+      await wait(page, 900);
+      await cam.focus([244, 70, 520, 200], { zoom: 2 });
+      await wait(page, 1500);
       await type(page, page.locator('input[type=search], input[placeholder*="Hledat"]').first(), 'Babí lom');
       await wait(page, 1500);
       await point(page, page.locator('button').filter({ hasText: 'rozhledna Babí lom' }).first());
-      await page.getByTestId('place-panel').waitFor();
-      await wait(page, 2500);
-      await page.getByTestId('place-panel').hover();
+      const panel = page.getByTestId('place-panel');
+      await panel.waitFor();
+      await wait(page, 300);
+      // The place: name, type and facts, then links and places nearby.
+      await cam.focus([748, 0, 452, 320], { zoom: 2 });
+      await wait(page, 2300);
+      cam.poster();
+      await page.mouse.move(980, 420, { steps: 12 });
       await page.mouse.wheel(0, 500);
+      await wait(page, 400);
+      await cam.focus([748, 190, 452, 560], { zoom: 1.6 });
       await wait(page, 1800);
       await point(page, page.getByRole('button', { name: 'Spojení sem' }), { click: false });
-      await wait(page, 1500);
+      await wait(page, 1200);
+      cam.wide();
+      await wait(page, 2700);
     },
   },
 
@@ -135,7 +161,7 @@ export const scenarios = {
 
   itinerary: {
     about: 'Itinerary of a public trip, then the print dialog and the A4 pages',
-    crop: { x: 230, y: 0, w: 980, h: 900 },
+    camera: true,
     viewport: { width: 1440, height: 900 },
     async setup(page) {
       await page.goto(`${APP}/itinerary?plan=deee7677-8add-49a6-847b-7b0a3ccdf94b`);
@@ -143,26 +169,41 @@ export const scenarios = {
       await wait(page, 4000);
       await page.evaluate(() => document.querySelectorAll('details.maplibregl-ctrl-attrib').forEach((d) => { d.open = false; d.classList.remove('maplibregl-compact-show'); }));
     },
-    async run(page) {
-      await wait(page, 800);
-      await page.mouse.move(700, 500, { steps: 10 });
-      for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 120); await wait(page, 220); }
-      await wait(page, 1000);
-      for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, -120); await wait(page, 150); }
-      await wait(page, 600);
-      await point(page, page.getByRole('button', { name: 'Tisk' }).first());
+    async run(page, cam) {
+      // The day: transport there, then the route points.
+      await wait(page, 1200);
+      await cam.focus(page.locator('[data-testid^="plan-transport-"]').first(), { zoom: 1.8 });
+      await wait(page, 2200);
+      await cam.focus(page.locator('[data-testid^="itn-stage-"]').first(), { zoom: 1.8 });
+      await wait(page, 2200);
+      cam.poster();
+      // Print: the button, the dialog, the template.
+      await cam.focus(page.getByTestId('itn-print'), { zoom: 2.2, pad: 120 });
       await wait(page, 1500);
+      await point(page, page.getByTestId('itn-print'));
+      const dialog = page.getByRole('dialog');
+      await dialog.waitFor();
+      await wait(page, 300);
+      await cam.focus(dialog, { pad: 16 });
+      await wait(page, 1800);
       await point(page, page.getByText('Kapesní · A5'));
-      await wait(page, 900);
+      await wait(page, 500);
       await point(page, page.getByText('Mapa a průběh · A4'));
-      await wait(page, 700);
+      await wait(page, 400);
       await point(page, page.getByRole('button', { name: 'Vytvořit PDF' }));
-      await wait(page, 3500);
-      await page.mouse.move(720, 500, { steps: 8 });
-      for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 150); await wait(page, 300); }
-      await wait(page, 1500);
-      for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, 180); await wait(page, 200); }
-      await wait(page, 1500);
+      // The pages to print, close enough to read; the map loads fast forward.
+      cam.speed(6);
+      await page.getByTestId('itp-print').waitFor();
+      await wait(page, 3000);
+      cam.speed(1);
+      await cam.focus([323, 90, 794, 500]);
+      await wait(page, 2000);
+      // Smooth scroll to the course of the day.
+      const top = await page.getByTestId('itp-course-1').evaluate((el) => el.getBoundingClientRect().top + scrollY - 70);
+      await page.evaluate((y) => scrollTo({ top: y, behavior: 'smooth' }), top);
+      await wait(page, 2600);
+      cam.wide();
+      await wait(page, 2700);
     },
   },
 
@@ -212,7 +253,7 @@ export const scenarios = {
 
   planning: {
     about: 'A new trip near Babí lom: four points, the route along paths, a name by the wand',
-    crop: { x: 228, y: 0, w: 920, h: 820 },
+    camera: true,
     signIn: true,
     viewport: { width: 1280, height: 820 },
     async setup(page) {
@@ -228,19 +269,36 @@ export const scenarios = {
       }));
       await wait(page, 4000);
     },
-    async run(page) {
-      await wait(page, 600);
+    async run(page, cam) {
       const points = [[16.6095, 49.3092], [16.57615, 49.30513], [16.5779, 49.2928], [16.565, 49.2804]];
       const box = await page.locator('.maplibregl-canvas').boundingBox();
-      for (const [lon, lat] of points) {
-        const p = await page.evaluate(([lon, lat]) => window.__m.project([lon, lat]), [lon, lat]);
-        await page.mouse.move(box.x + p.x, box.y + p.y, { steps: 20 });
-        await wait(page, 250);
-        await page.mouse.click(box.x + p.x, box.y + p.y);
-        await wait(page, 2200);
+      const at = [];
+      for (const ll of points) {
+        const p = await page.evaluate((ll) => window.__m.project(ll), ll);
+        at.push([box.x + p.x, box.y + p.y]);
       }
+      // Close to the map where the route goes, click the points.
+      await wait(page, 1000);
+      const xs = at.map((p) => p[0]);
+      const ys = at.map((p) => p[1]);
+      await cam.focus([Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)], { zoom: 1.8, pad: 90 });
+      await wait(page, 1600);
+      for (const [x, y] of at) {
+        await page.mouse.move(x, y, { steps: 24 });
+        await wait(page, 250);
+        await page.mouse.click(x, y);
+        await wait(page, 1700);
+      }
+      cam.poster();
+      // The points in the plan, then a name by the magic wand.
+      await cam.focus(page.locator('[data-testid^="walk-segment-"]').first(), { zoom: 1.8 });
+      await wait(page, 2000);
+      await cam.focus([237, 40, 470, 90], { zoom: 2.2 });
+      await wait(page, 1500);
       await point(page, page.getByTestId('plan-title-auto'));
-      await wait(page, 3500);
+      await wait(page, 1800);
+      cam.wide();
+      await wait(page, 2700);
     },
     async cleanup(page) {
       await page.getByTestId('plan-edit-cancel').click();
@@ -298,27 +356,40 @@ export const scenarios = {
 
   sharing: {
     about: 'Sharing a trip: visibility, hide start and end, a new link',
-    crop: { x: 228, y: 0, w: 760, h: 900 },
+    camera: true,
     signIn: true,
     viewport: { width: 1440, height: 900 },
     async setup(page) {
       await openPlan(page, 'Pernštejn z Nedvědice');
       await wait(page, 2500);
     },
-    async run(page) {
-      await wait(page, 700);
+    async run(page, cam) {
+      await wait(page, 1000);
+      await cam.focus([230, 60, 480, 160], { zoom: 2 });
+      await wait(page, 1600);
       await point(page, page.getByTestId('plan-tab-info'));
+      await wait(page, 900);
+      // Who sees the trip, and the switch that hides its start and end.
+      const vis = await page.getByTestId('plan-visibility-private').boundingBox();
+      const hide = await page.getByTestId('plan-hide-ends').boundingBox();
+      await cam.focus([243, vis.y, 450, hide.y + hide.height - vis.y + 40], { zoom: 2 });
       await wait(page, 1800);
       await point(page, page.getByTestId('plan-hide-ends'));
-      await wait(page, 2500);
-      await page.mouse.move(470, 600, { steps: 10 });
-      for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 150); await wait(page, 200); }
-      await wait(page, 800);
-      page.linksBefore = await shareLinks(page);
-      await point(page, page.getByTestId('share-link-new'));
       await wait(page, 1500);
+      cam.poster();
+      // A new share link.
+      await page.mouse.move(470, 600, { steps: 10 });
+      for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 150); await wait(page, 120); }
+      await wait(page, 500);
+      page.linksBefore = await shareLinks(page);
+      await cam.focus(page.getByTestId('share-link-new'), { zoom: 2, pad: 40 });
+      await wait(page, 1600);
       await point(page, page.getByTestId('share-link-create'));
-      await wait(page, 3500);
+      await wait(page, 600);
+      await cam.focus(page.getByTestId('share-links').locator('li.sl-item').first(), { zoom: 2, pad: 30 });
+      await wait(page, 2300);
+      cam.wide();
+      await wait(page, 2700);
     },
     async cleanup(page) {
       // Revoke only the link the clip made; the plan's own links stay.

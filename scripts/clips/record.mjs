@@ -103,6 +103,7 @@ async function record(name) {
     },
     wide() { events.push({ t: now(), type: 'wide' }); },
     speed(factor) { events.push({ t: now(), type: 'speed', factor }); },
+    poster() { events.push({ t: now(), type: 'poster' }); },
   };
   await sc.run(page, cam);
   const ended = Date.now() / 1000;
