@@ -5,6 +5,7 @@ export { defaultLocale, locales };
 
 /** Address of the web app. */
 export const APP_URL = 'https://app.gotrasio.cz';
+export const SUPPORT_EMAIL = 'support@pandasoft.cz';
 
 /** Name of each language in that language, for the language switch. */
 export const localeNames: Record<Locale, string> = {
@@ -42,6 +43,13 @@ const cs = {
     'V Trasiu poskládáš výlet na jeden den i na celý týden: trasu po dnech a etapách, poznámky k bodům, místa po cestě a spojení tam i zpět. Pak ho projdeš a uložíš do archivu.',
   'home.hero.cta': 'Otevřít Trasio',
   'home.hero.secondary': 'Co Trasio umí',
+  'beta.label': 'Beta program',
+  'zoom.close': 'Zavřít (Esc)',
+  'zoom.zoom': 'Přiblížit',
+  'zoom.error': 'Obrázek se nepodařilo načíst.',
+  'beta.title': 'Aplikace pro Android a hodinky Garmin jsou v beta programu',
+  'beta.text': 'Do Google Play a Connect IQ Store je přidáme po skončení beta programu. Chceš je vyzkoušet už teď? Napiš nám a přidáme tě.',
+  'beta.subject': 'Chci se přidat do beta programu Trasia',
   'home.hero.note': 'Zdarma na webu a v aplikaci pro Android. Mapa, spojení a místa pokrývají jen Českou republiku.',
   'home.hero.alt': 'Turistická mapa Trasia s trasami a zastávkami v okolí Brna',
 
@@ -103,12 +111,14 @@ const cs = {
   'home.android.text':
     'Aplikace pro Android má výlety, místa, mapu i spojení. Data čte z telefonu, takže funguje i tam, kde není signál. Změny pošle na server, až bude spojení.',
   'home.android.b1': 'Offline turistická mapa.',
-  'home.android.b2': 'Záznam trasy přes GPS telefonu.',
+  'home.android.b2': 'Záznam trasy přes GPS telefonu nebo hodinek.',
   'home.android.b3': 'Výlety a místa jsou stejné jako na webu.',
   'home.android.wearables':
-    'Nositelná zařízení: připravujeme posílání trasy do hodinek a stahování záznamu zpět. Jako první Garmin.',
+    'Hodinky Garmin: turistická mapa s reliéfem a vrstevnicemi, trasa s navigací, spojení a odjezdy přímo na zápěstí.',
+  'home.android.watchLink': 'Trasio v hodinkách',
   'home.android.altWeb': 'Trasio v telefonu: výsledek hledání spojení',
   'home.android.altApp': 'Aplikace pro Android: detail místa',
+  'home.android.altWatch': 'Hodinky Garmin s turistickou mapou Trasia a trasou',
 
   'home.mcp.badge': 'Nové · MCP konektor',
   'home.mcp.title': 'Naplánuj výlet s AI asistentem',
@@ -150,6 +160,20 @@ const cs = {
   'guide.next': 'Další',
   'guide.copy': 'Kopírovat',
   'guide.copied': 'Zkopírováno',
+
+  'features.title': 'Co Trasio umí',
+  'features.lead': 'Každá funkce na jedné stránce: k čemu je a jak vypadá. Postup krok za krokem najdeš v návodu.',
+  'features.more': 'Víc o funkci',
+  'features.howto': 'Jak na to',
+  'features.howtoText': 'Postup krok za krokem je v návodu:',
+  'features.others': 'Další funkce',
+  'features.all': 'Všechny funkce',
+  'features.group.plan': 'Plánování výletu',
+  'features.group.transport': 'Doprava',
+  'features.group.trip': 'Na cestě',
+  'features.group.share': 'Sdílení a tvoje data',
+  'home.plan.more': 'Itinerář a tisk',
+  'home.journeys.more': 'Víc o hledání spojení',
 
   'licenses.title': 'Licence a zdroje dat',
   'licenses.lead':
@@ -205,6 +229,13 @@ const en: Record<UiKey, string> = {
     'In Trasio you build a trip for one day or a whole week: the route by days and stages, notes on points, places along the way and journeys there and back. Then you walk it and keep it in your archive.',
   'home.hero.cta': 'Open Trasio',
   'home.hero.secondary': 'What Trasio does',
+  'beta.label': 'Beta programme',
+  'zoom.close': 'Close (Esc)',
+  'zoom.zoom': 'Zoom',
+  'zoom.error': 'The picture could not be loaded.',
+  'beta.title': 'The Android app and the Garmin watch app are in a beta programme',
+  'beta.text': 'We will add them to Google Play and the Connect IQ Store when the beta programme ends. Want to try them now? Write to us and we will add you.',
+  'beta.subject': 'I want to join the Trasio beta programme',
   'home.hero.note': 'Free on the web and in the Android app. The map, journeys and places cover only the Czech Republic.',
   'home.hero.alt': 'Trasio hiking map with routes and stops near Brno',
 
@@ -266,12 +297,14 @@ const en: Record<UiKey, string> = {
   'home.android.text':
     'The Android app has trips, places, the map and journeys. It reads data from the phone, so it works where there is no signal. It sends changes to the server when there is a connection.',
   'home.android.b1': 'Offline hiking map.',
-  'home.android.b2': 'Track recording with the phone GPS.',
+  'home.android.b2': 'Track recording with the phone or watch GPS.',
   'home.android.b3': 'The same trips and places as on the web.',
   'home.android.wearables':
-    'Wearables: we are working on sending the route to your watch and getting the track back. Garmin comes first.',
+    'Garmin watch: the hiking map with relief and contour lines, the route with navigation, journeys and departures on your wrist.',
+  'home.android.watchLink': 'Trasio on the watch',
   'home.android.altWeb': 'Trasio on a phone: journey search results',
   'home.android.altApp': 'Android app: place detail',
+  'home.android.altWatch': 'A Garmin watch with the Trasio hiking map and a route',
 
   'home.mcp.badge': 'New · MCP connector',
   'home.mcp.title': 'Plan a trip with an AI assistant',
@@ -313,6 +346,20 @@ const en: Record<UiKey, string> = {
   'guide.next': 'Next',
   'guide.copy': 'Copy',
   'guide.copied': 'Copied',
+
+  'features.title': 'What Trasio does',
+  'features.lead': 'Each feature on one page: what it is for and how it looks. The steps are in the guide.',
+  'features.more': 'More about it',
+  'features.howto': 'How to do it',
+  'features.howtoText': 'The steps are in the guide:',
+  'features.others': 'More features',
+  'features.all': 'All features',
+  'features.group.plan': 'Planning a trip',
+  'features.group.transport': 'Public transport',
+  'features.group.trip': 'On the way',
+  'features.group.share': 'Sharing and your data',
+  'home.plan.more': 'Itinerary and printing',
+  'home.journeys.more': 'More about journey search',
 
   'licenses.title': 'Licenses and data sources',
   'licenses.lead':

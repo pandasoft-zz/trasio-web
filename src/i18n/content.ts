@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from './ui';
 
-type Name = 'guide' | 'legal';
+type Name = 'guide' | 'features' | 'legal';
 
 /** Splits an entry id like "cs/connections" into language and slug. */
 export function splitId(id: string): { lang: Locale; slug: string } {
@@ -18,5 +18,11 @@ export async function entriesIn<N extends Name>(name: N, lang: Locale): Promise<
 /** Guide pages of a language, in reading order. */
 export async function guideIn(lang: Locale) {
   const pages = await entriesIn('guide', lang);
+  return pages.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Feature pages of a language, in their order. */
+export async function featuresIn(lang: Locale) {
+  const pages = await entriesIn('features', lang);
   return pages.sort((a, b) => a.data.order - b.data.order);
 }

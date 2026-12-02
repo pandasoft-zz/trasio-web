@@ -20,6 +20,11 @@ order: 4
 The places saved in your profile (**Moje místa**, My places) come first in
 the fields.
 
+When you leave from home, Trasio counts with time to get ready (shoes, lock
+the door). The journey then starts with a **Příprava** (Prep) leg, and the
+search starts this much later. Set the time in the profile, also for each
+of My places on its own.
+
 ## Walking limit
 
 This is the main difference from other journey planners. In **Upřesnit

@@ -19,6 +19,10 @@ order: 4
 Místa, která máš uložená v profilu (**Moje místa**), se v polích nabízejí
 jako první.
 
+Když vyrážíš z domova, počítá Trasio s časem na přípravu (boty, zamknout).
+Spojení pak začíná úsekem **Příprava** a hledání začne o tolik později.
+Čas nastavíš v profilu, pro každé z Mých míst i zvlášť.
+
 ## Ochota dojít pěšky
 
 To je hlavní rozdíl proti běžným vyhledávačům. V části **Upřesnit

@@ -12,6 +12,7 @@ import Bot from '@lucide/astro/icons/bot';
 import MessageCircle from '@lucide/astro/icons/message-circle';
 import Base from '../../layouts/Base.astro';
 import JourneyBar from '../../components/JourneyBar.astro';
+import BetaBand from '../../components/BetaBand.astro';
 import { APP_URL, langPaths, localePath, useTranslations, type Locale, type UiKey } from '../../i18n/ui';
 import webConnections from '../../assets/screens/web-connections.jpg';
 import webMap from '../../assets/screens/web-map.jpg';
@@ -19,6 +20,7 @@ import tripDetail from '../../assets/screens/design-trip-detail.jpg';
 import stagePoints from '../../assets/screens/design-stage-points.png';
 import mobileConnections from '../../assets/screens/mobile-connections.png';
 import androidPlace from '../../assets/screens/design-android-place.png';
+import watchMap from '../../assets/screens/cut-watch-map.png';
 
 export const getStaticPaths = langPaths;
 
@@ -73,6 +75,8 @@ const steps = [1, 2, 3, 4] as const;
     </div>
   </section>
 
+  <BetaBand lang={lang} />
+
   <section class="section" id="features">
     <div class="container">
       <div class="section-head">
@@ -114,6 +118,9 @@ const steps = [1, 2, 3, 4] as const;
             ))
           }
         </ul>
+        <a class="more" href={localePath(lang, 'features/itinerary/')}>
+          {t('home.plan.more')} <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </div>
       <div class="stack">
         <Image src={tripDetail} alt={t('home.plan.alt')} widths={[640, 925]} sizes="(max-width: 960px) 100vw, 620px" class="shot" />
@@ -168,6 +175,9 @@ const steps = [1, 2, 3, 4] as const;
           }
         </ul>
         <JourneyBar />
+        <a class="more" href={localePath(lang, 'features/journeys/')}>
+          {t('home.journeys.more')} <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </div>
       <Image
         src={webConnections}
@@ -261,9 +271,13 @@ const steps = [1, 2, 3, 4] as const;
           <Watch size={20} aria-hidden="true" />
           <span>{t('home.android.wearables')}</span>
         </p>
+        <a class="more" href={localePath(lang, 'features/watch/')}>
+          {t('home.android.watchLink')} <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </div>
-      <div class="phones">
+      <div class="phones with-watch">
         <Image src={mobileConnections} alt={t('home.android.altWeb')} widths={[280, 560]} sizes="280px" class="phone" />
+        <Image src={watchMap} alt={t('home.android.altWatch')} widths={[240, 480]} sizes="240px" class="watch" />
       </div>
     </div>
   </section>
@@ -452,6 +466,19 @@ const steps = [1, 2, 3, 4] as const;
     color: var(--color-text-secondary);
   }
 
+  /* Link to the feature page under a section. */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    font-weight: 600;
+  }
+
+  .dark .more {
+    color: #fff;
+  }
+
   .checks li {
     display: flex;
     gap: 10px;
@@ -488,6 +515,25 @@ const steps = [1, 2, 3, 4] as const;
     border: 6px solid #0d1a12;
     box-shadow: var(--shadow-float);
     background: #fff;
+  }
+
+  /* The phone with the watch (hiking map) over its lower corner. */
+  .with-watch {
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  .with-watch :global(.watch) {
+    position: absolute;
+    right: max(0px, calc(50% - 250px));
+    bottom: 0;
+    width: min(220px, 46%);
+    height: auto;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+  }
+
+  .with-watch :global(.phone) {
+    margin-right: 120px;
   }
 
   .steps {
