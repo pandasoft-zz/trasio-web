@@ -43,7 +43,10 @@ const cs = {
     'V Trasiu poskládáš výlet na jeden den i na celý týden: trasu po dnech a etapách, poznámky k bodům, místa po cestě a spojení tam i zpět. Pak ho projdeš a uložíš do archivu.',
   'home.hero.cta': 'Otevřít Trasio',
   'home.hero.secondary': 'Co Trasio umí',
-  'home.hero.beta': 'Aplikace pro Android a hodinky Garmin jsou v beta programu. Chceš se přidat? Napiš na',
+  'beta.label': 'Beta program',
+  'beta.title': 'Aplikace pro Android a hodinky Garmin jsou v beta programu',
+  'beta.text': 'Do Google Play a Connect IQ Store je přidáme po skončení beta programu. Chceš je vyzkoušet už teď? Napiš nám a přidáme tě.',
+  'beta.subject': 'Chci se přidat do beta programu Trasia',
   'home.hero.note': 'Zdarma na webu a v aplikaci pro Android. Mapa, spojení a místa pokrývají jen Českou republiku.',
   'home.hero.alt': 'Turistická mapa Trasia s trasami a zastávkami v okolí Brna',
 
@@ -223,7 +226,10 @@ const en: Record<UiKey, string> = {
     'In Trasio you build a trip for one day or a whole week: the route by days and stages, notes on points, places along the way and journeys there and back. Then you walk it and keep it in your archive.',
   'home.hero.cta': 'Open Trasio',
   'home.hero.secondary': 'What Trasio does',
-  'home.hero.beta': 'The Android app and the Garmin watch app are in a beta programme. Want to join? Write to',
+  'beta.label': 'Beta programme',
+  'beta.title': 'The Android app and the Garmin watch app are in a beta programme',
+  'beta.text': 'We will add them to Google Play and the Connect IQ Store when the beta programme ends. Want to try them now? Write to us and we will add you.',
+  'beta.subject': 'I want to join the Trasio beta programme',
   'home.hero.note': 'Free on the web and in the Android app. The map, journeys and places cover only the Czech Republic.',
   'home.hero.alt': 'Trasio hiking map with routes and stops near Brno',
 
