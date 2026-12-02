@@ -341,6 +341,32 @@ img {
   margin: 1em 0;
 }
 
+/* A clip of the app (Clip.astro or <video class="clip"> in Markdown). */
+video.clip {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-float);
+  background: var(--color-card);
+  margin: 1em 0;
+}
+
+/* A portrait clip of the Android app, in a phone frame. */
+video.clip.phone {
+  width: min(300px, 80%);
+  margin: 1em auto;
+  border-radius: 28px;
+  border: 6px solid #0d1a12;
+}
+
+/* A cut-out image (src/assets/screens/cut-*.png) has its own shape. */
+.prose img[src*='/cut-'] {
+  border: 0;
+  border-radius: 0;
+}
+
 .notice {
   background: var(--color-accent-light);
   border: 1px solid #F1D3B8;

@@ -51,5 +51,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Clips (video.clip, also in Markdown) play only while on screen. With
+      // reduced motion they wait for the viewer and show controls.
+      const clips = document.querySelectorAll<HTMLVideoElement>('video.clip');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) {
+        clips.forEach((v) => (v.controls = true));
+      } else if (clips.length) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const v = e.target as HTMLVideoElement;
+              if (e.isIntersecting) {
+                v.preload = 'auto';
+                v.play().catch(() => {});
+              } else v.pause();
+            }
+          },
+          { threshold: 0.35 },
+        );
+        clips.forEach((v) => seen.observe(v));
+      }
+    </script>
   </body>
 </html>

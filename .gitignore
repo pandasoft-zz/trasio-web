@@ -8,3 +8,7 @@ preview/
 
 # Playwright MCP output (screenshots, snapshots)
 .playwright-mcp/
+
+# Signed-in stage session for the clips (scripts/clips/sign-in.mjs)
+scripts/clips/.auth.json
+__pycache__/

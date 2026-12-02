@@ -40,6 +40,15 @@ still ahead of you and what you have done.
 Others see only the average of all ratings. Only you see your visits and
 notes.
 
+### Place photos
+
+Places have photos. Some come from Wikimedia Commons, some from users.
+Click a photo to see it bigger. Add your own photo with **Přidat fotku**
+(Add photo). Only your own photos: they are published under the CC BY-SA
+4.0 licence with the name you pick in the profile (**Autor mých fotek**,
+Author of my photos). A photo of a public place shows after an admin
+approves it.
+
 ## My places
 
 The **Moje místa** (My places) tab in **Místa** (Places) has these lists:

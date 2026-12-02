@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  Illustration for the AI assistant feature page: a generic chat (no brand of
+  any assistant) where Trasio plans a trip through the MCP connector.
+  Serve this folder, open ai-chat.html?lang=cs (or en) and save #stage as a
+  PNG with a transparent background to src/assets/screens/cut-ai-chat.png.
+-->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>AI chat</title>
+<style>
+  html, body { margin: 0; background: transparent; font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif; }
+  #stage { display: inline-block; padding: 28px 36px 48px; }
+  .win {
+    width: 560px; background: #fff; border-radius: 20px; padding: 22px;
+    box-shadow: 0 18px 40px rgba(25, 46, 33, .25); border: 1px solid #E4DFD6;
+  }
+  .row { display: flex; margin: 12px 0; }
+  .me { justify-content: flex-end; }
+  .bubble { max-width: 82%; padding: 12px 16px; border-radius: 16px; font-size: 16px; line-height: 1.45; color: #1A1714; }
+  .me .bubble { background: #EAF4EE; border-bottom-right-radius: 4px; }
+  .ai .bubble { background: #F4F0E8; border-bottom-left-radius: 4px; }
+  .tool {
+    display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: #4A4540;
+    background: #fff; border: 1px solid #E4DFD6; border-radius: 999px; padding: 5px 12px; margin: 2px 0 10px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #1E6B42; }
+  .card { margin-top: 10px; background: #fff; border: 1px solid #E4DFD6; border-radius: 12px; padding: 12px 14px; }
+  .card b { font-family: Nunito, 'Segoe UI', sans-serif; font-size: 16px; }
+  .meta { color: #7A746E; font-size: 14px; margin-top: 2px; }
+  .day { font-size: 14px; margin-top: 8px; color: #4A4540; }
+  .btn { display: inline-block; margin-top: 10px; background: #C96B1A; color: #fff; font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="win" id="win"></div></div>
+<script>
+  const T = {
+    cs: {
+      q: 'Naplánuj mi dvoudenní výlet z Blanska přes Macochu do Sloupu. Tam vlakem z Brna.',
+      tools: ['Trasio · hledám místa', 'Trasio · hledám spojení', 'Trasio · ukládám plán'],
+      a: 'Hotovo, plán je uložený v Trasiu jako soukromý:',
+      title: 'Blansko – Macocha – Sloup',
+      meta: '2 dny · 27 km · ↑ 690 m',
+      d1: 'Den 1: Blansko → Punkevní jeskyně → Macocha',
+      d2: 'Den 2: Macocha → Sloupsko-šošůvské jeskyně → Sloup',
+      t: 'Tam vlakem z Brna do Blanska, zpět autobusem ze Sloupu.',
+      open: 'Otevřít v Trasiu',
+    },
+    en: {
+      q: 'Plan me a two-day trip from Blansko via Macocha to Sloup. By train from Brno.',
+      tools: ['Trasio · finding places', 'Trasio · finding journeys', 'Trasio · saving the plan'],
+      a: 'Done, the plan is saved in Trasio as private:',
+      title: 'Blansko – Macocha – Sloup',
+      meta: '2 days · 27 km · ↑ 690 m',
+      d1: 'Day 1: Blansko → Punkva Caves → Macocha',
+      d2: 'Day 2: Macocha → Sloup-Šošůvka Caves → Sloup',
+      t: 'There by train from Brno to Blansko, back by bus from Sloup.',
+      open: 'Open in Trasio',
+    },
+  }[new URLSearchParams(location.search).get('lang') || 'cs'];
+  document.getElementById('win').innerHTML = `
+    <div class="row me"><div class="bubble">${T.q}</div></div>
+    <div class="row ai"><div>
+      ${T.tools.map((x) => `<div class="tool"><span class="dot"></span>${x}</div>`).join('<br>')}
+      <div class="bubble">${T.a}
+        <div class="card"><b>${T.title}</b><div class="meta">${T.meta}</div>
+          <div class="day">${T.d1}</div><div class="day">${T.d2}</div>
+          <div class="day">${T.t}</div><span class="btn">${T.open}</span></div>
+      </div>
+    </div></div>`;
+</script>
+</body>
+</html>

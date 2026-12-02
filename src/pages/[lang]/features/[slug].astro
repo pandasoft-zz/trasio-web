@@ -1,0 +1,255 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Base from '../../../layouts/Base.astro';
+import FeatureCards from '../../../components/FeatureCards.astro';
+import Clip from '../../../components/Clip.astro';
+import { featuresIn, guideIn, splitId } from '../../../i18n/content';
+import { APP_URL, localePath, locales, useTranslations, type Locale } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    (locales as Locale[]).map(async (lang) => {
+      const pages = await featuresIn(lang);
+      const guide = await guideIn(lang);
+      return pages.map((entry) => ({
+        params: { lang, slug: splitId(entry.id).slug },
+        props: {
+          entry,
+          others: pages.filter((p) => p !== entry),
+          guidePage: guide.find((g) => splitId(g.id).slug === entry.data.guide),
+        },
+      }));
+    }),
+  );
+  return perLang.flat();
+}
+
+const { entry, others, guidePage } = Astro.props;
+const lang = Astro.params.lang as Locale;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+const { title, eyebrow, description, hero, heroAlt, guide, clip, clipPhone } = entry.data;
+const guideHref = localePath(lang, `guide/${guide}/`);
+// A cut-out (cut-*.png) has its own shape and shadow, so it gets no frame.
+const cutout = hero.src.includes('/cut-');
+---
+
+<Base lang={lang} title={`${title} · Trasio`} description={description}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <a class="eyebrow back" href={localePath(lang, 'features/')}>{eyebrow}</a>
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={APP_URL}>{t('nav.open')} <ArrowRight size={18} aria-hidden="true" /></a>
+          <a class="btn btn-ghost" href={guideHref}><BookOpen size={18} aria-hidden="true" /> {t('features.howto')}</a>
+        </div>
+      </div>
+      {
+        clip ? (
+          <div class:list={['hero-clip', { phone: clipPhone }]}>
+            <Clip name={clip} label={heroAlt} phone={clipPhone} eager />
+          </div>
+        ) : (
+          <Image
+            src={hero}
+            alt={heroAlt}
+            widths={[480, 720, 1080, 1440]}
+            sizes="(max-width: 960px) 100vw, 640px"
+            class:list={['hero-img', cutout ? 'cutout' : 'shot']}
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  <div class="container body">
+    <article class="prose feature-prose">
+      <Content />
+    </article>
+
+    <aside class="card howto">
+      <span class="eyebrow">{t('features.howto')}</span>
+      <p>{t('features.howtoText')}</p>
+      <a class="howto-link" href={guideHref}>
+        {guidePage?.data.title ?? t('guide.title')} <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </aside>
+  </div>
+
+  <section class="section others">
+    <div class="container">
+      <div class="others-head">
+        <h2>{t('features.others')}</h2>
+        <a href={localePath(lang, 'features/')}>{t('features.all')} <ArrowRight size={16} aria-hidden="true" /></a>
+      </div>
+      <FeatureCards lang={lang} pages={others} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background: var(--color-forest);
+    color: var(--color-on-forest);
+    padding: 56px 0 72px;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    color: #fff;
+  }
+
+  .hero .lead {
+    color: var(--color-forest-text);
+  }
+
+  .back {
+    text-decoration: none;
+  }
+
+  .back:hover {
+    text-decoration: underline;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero :global(.hero-img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-clip :global(video.clip) {
+    margin: 0;
+    border-color: var(--color-forest-active);
+  }
+
+  .hero-clip.phone {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-clip.phone :global(video.clip) {
+    width: min(280px, 70%);
+  }
+
+  .hero :global(.hero-img.shot) {
+    border-color: var(--color-forest-active);
+  }
+
+  /* A cut-out (the watches) sits on a soft light glow, so the dark body
+     stands out from the dark green. */
+  .hero :global(.hero-img.cutout) {
+    background: radial-gradient(closest-side, rgba(232, 245, 238, 0.22), rgba(232, 245, 238, 0) 100%);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: start;
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .feature-prose {
+    max-width: 760px;
+  }
+
+  .feature-prose :global(h2) {
+    font-size: 1.6rem;
+    margin-top: 1.8em;
+  }
+
+  .feature-prose :global(p) {
+    font-size: 1.08rem;
+  }
+
+  .feature-prose :global(img) {
+    width: 100%;
+    height: auto;
+    box-shadow: var(--shadow-card);
+  }
+
+  .feature-prose :global(img[src*='/cut-']) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    max-width: 560px;
+    margin: 8px auto;
+  }
+
+  .howto {
+    position: sticky;
+    top: 96px;
+    margin-top: 48px;
+    padding: 24px;
+  }
+
+  .howto p {
+    margin: 0 0 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .howto-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .others {
+    background: var(--color-primary-light);
+  }
+
+  .others-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .others-head h2 {
+    margin: 0;
+  }
+
+  .others-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .howto {
+      position: static;
+      margin-top: 0;
+    }
+  }
+</style>

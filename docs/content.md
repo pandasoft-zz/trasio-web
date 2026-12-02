@@ -13,6 +13,19 @@ name in every language is the same page. The guide uses the Czech names of
 buttons from the app (`trasio/apps/web/src/i18n/cs.json`); the English guide
 adds a translation in brackets, because the app is Czech only for now.
 
+## Feature pages
+
+One Markdown file per feature and language in `src/content/features/<lang>/`
+(`/<lang>/features/<slug>/`, list at `/<lang>/features/`). A feature page
+says why and what, with big images; the guide says how. Do not copy the
+guide steps into a feature page; link them with `guide` instead.
+
+Front matter: `title`, `eyebrow`, `description`, `order`, `hero` (path to
+an image in `src/assets/screens/`), `heroAlt`, `guide` (slug of the guide
+page with the steps). The template is
+`src/pages/[lang]/features/[slug].astro`; the cards come from
+`src/components/FeatureCards.astro`.
+
 ## Legal pages
 
 Every version of a legal text is its own file and its own page
@@ -50,9 +63,77 @@ line with the attribution in the app and the sources in
 |---|---|
 | `web-connections.jpg`, `web-map.jpg`, `mobile-connections.png` | Screenshots of app.gotrasio.cz (Playwright, 2× / 3× scale) |
 | `guide-*.jpg` | Screenshots of the stage app (trasio-stage.pandasoft.cz) with the test account, Playwright, 1280×800 at 2× scale (the trip list at 1440×900). The example trip is "Pernštejn z Nedvědice". The journey, stop and vehicle screenshots show live data, so take them again at a time when trains and trams run. |
+| `guide-itinerary*.jpg`, `cut-itinerary-sheets.png` | Stage app without sign-in, the public trip "Vranov, smyčka – Česká, železniční stanice", Czech UI (`localStorage.i18nextLng = 'cs'`), 1440×900 at 2×. The sheets are the first two pages of `/itinerary/print`, put side by side. |
+| `cut-watch-*.png` | Screens of the Garmin watch app in the Connect IQ simulator (Venu 4 45 mm, release build, Czech, metric, 24 h) in our own watch body, see below. |
 | `design-trip-detail.jpg` | `trasio/docs/design_handoff_vylety/screenshots/` |
 | `design-stage-points.png` | `trasio/docs/design_handoff_body_etapy/screenshots/` (cropped) |
 | `design-android-place.png` | `trasio-android/docs/design_handoff_android_v2/screenshots/` (cropped) |
+
+A file named `cut-*.png` is a cut-out with a transparent background. Pages
+show it without a frame (`.prose img[src*='/cut-']`).
+
+### Clips
+
+Feature pages show short looping clips of the app: `public/clips/<name>.mp4`
+with a poster `<name>.jpg`. A page uses one with `clip:` in its front matter
+(`clipPhone: true` for a portrait clip of the Android app), or in its text
+with `<video class="clip" src="/clips/<name>.mp4" poster="/clips/<name>.jpg"
+muted loop playsinline preload="none"></video>`. A clip plays only while it
+is on screen; with reduced motion it waits for the viewer.
+
+Web clips (system Chrome, the stage, Czech UI, ffmpeg on PATH):
+
+```bash
+node scripts/clips/record.mjs --list
+node scripts/clips/record.mjs journeys stops
+```
+
+What each clip does is in `scripts/clips/scenarios.mjs`. A clip with
+`signIn: true` needs a signed-in session in `scripts/clips/.auth.json`
+(git-ignored):
+
+```bash
+cmdkey /generic:trasio-stage-test /user:<login name> /pass   # once
+node scripts/clips/sign-in.mjs                               # or --manual
+```
+
+`sign-in.mjs` reads the test user from Windows Credential Manager with
+`scripts/clips/credential.py` (Python `keyring`). The e-mail of the account is
+hidden in the clips. A scenario that changes the test account undoes it in
+`cleanup` (a new share link, a new trip).
+
+Android clips (emulator `Trasio_Test` with the beta app, adb, ffmpeg):
+
+```bash
+python scripts/clips/android.py share-journey android-offline
+```
+
+The offline clip needs the map of Czechia downloaded in the app and the
+emulator location near Babí lom (`adb emu geo fix 16.5761 49.3051`). Record
+the stop and vehicle clips in the day, when more lines run.
+
+### Watch images
+
+1. In `trasio-garmin`, build the release variant for the simulator:
+   `monkeyc -f "app/release.jungle;app/sim.jungle" -d venu445mm …` and run
+   it with `monkeydo`. Run `tools/phone_mock/phone_mock.py` with the data
+   you want on the screens (the images use stops and lines from Brno).
+2. In the simulator set Settings › Language › Czech, Units › Metric and
+   Time › 24 Hour, then open the screens.
+3. Cut the round screen (454 × 454 px) into
+   `scripts/watch-frame/screens/<name>.png` with transparent corners.
+4. Serve `scripts/watch-frame/` and open
+   `frame.html?screens=trips,journey,dep&zoom=1.6`. Save `#stage` as a PNG
+   with a transparent background (Playwright `omitBackground: true`) to
+   `src/assets/screens/cut-watch-<name>.png`.
+
+The map screen (`screens/map.png`) is not from the simulator, whose phone
+mock draws plain OpenStreetMap tiles. It is our hiking map: a part of the
+map page of a printed itinerary (`sources/map-babi-lom.png`), with the
+controls of the watch app drawn on it by `map-screen.py` (zoom band, the
+position dot, the scale).
+
+The watch body in `frame.html` is our own drawing, with no brand on it.
 
 The screenshots show the Czech app, also on the English pages. Replace them
 when the app has an English version.

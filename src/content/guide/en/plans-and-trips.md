@@ -85,6 +85,57 @@ and pick one journey from the list. For the transport back Trasio offers
 **Spočítat z trasy** (Count from the route) — a departure time based on the
 route length.
 
+## Reschedule
+
+Do you want to go on another day, or does a connection in the plan no
+longer run? Click **Termín** (Date) in the plan. **Přeplánovat termín**
+(Reschedule) opens:
+
+1. Pick the new day: **Dnes** (Today), **Zítra** (Tomorrow), **Sobota**
+   (Saturday), **Neděle** (Sunday), **O týden později** (A week later), or
+   **Nový termín** (New date) and a departure time. **Ponechat termín**
+   (Keep the date) searches only the connections that stopped running.
+2. In **Odkud a kam** (Start and end) you can change where the journey
+   starts and ends, for example **Domov** (Home) instead of the place from
+   the plan, or **Zpět tamtéž** (Back to the same place).
+3. Click **Najít spoje** (Find connections). Trasio searches every
+   connection again for the new day and marks what happened: **stejný spoj**
+   (same connection), **nový spoj** (new connection), **nejede** (does not
+   run) or **zkontroluj** (check it: another line, another time, more
+   transfers).
+4. Go through the connections marked **zkontroluj** and confirm them, or
+   pick another one.
+5. Click **Uložit** (Save).
+
+Until you save, it is only a preview. The plan keeps its old connections.
+Another date also moves the next days of a multi-day trip.
+
+## Itinerary
+
+![Itinerary: transport there, route points, the map of the day and the elevation profile](../../../assets/screens/guide-itinerary.jpg)
+
+The **Itinerář** (Itinerary) is the course of the trip by day: transport,
+route points, notes, the map of the day and the elevation profile. Open it
+with **Itinerář** in the plan or in the trip preview in the list of trips.
+Here you add a note to a point (**Přidat poznámku**, Add a note) without
+opening the plan editor.
+
+![Print the itinerary: the template and the content of the pages](../../../assets/screens/guide-itinerary-print.jpg)
+
+**Tisk** (Print) makes a PDF to print. Pick a template:
+
+- **Mapa a průběh · A4** (Map and course · A4) — each day a big map, then
+  the course,
+- **Kapesní · A5** (Pocket · A5) — an A4 folded for a pocket, only the key
+  facts.
+
+Then pick what goes on every page: **Mapa dne** (Map of the day),
+**Výškový profil** (Elevation profile), **Poznámky bodů** (Point notes) and
+**Řádky na ruční poznámky** (Lines for hand notes). **Vytvořit PDF**
+(Create PDF) opens the pages to print, and the browser offers "Save as
+PDF". Always check the connections in another source before you go,
+timetables change.
+
 ## Trip detail
 
 The trip detail shows the days, the transport, the route points and the
@@ -101,6 +152,14 @@ The buttons at the top:
 Only a plan with transport on an exact date can go to the calendar.
 
 Trasio adds some tags by itself, for example **Jednodenní** (One-day).
+
+### Trip photos
+
+In **Fotky** (Photos) you add your own photos to the trip (**Přidat
+fotku**, Add photo) with a caption. Whoever may see the trip sees them.
+Photos are published under the CC BY-SA 4.0 licence with the name you pick
+in the profile (**Autor mých fotek**, Author of my photos). How many photos
+a trip can have depends on the account level.
 
 ## List of trips
 
@@ -119,7 +178,7 @@ district). A trip in the list shows a preview. A double click, or
 ## On the trip
 
 You start and finish a trip in the [Android app](../android/), which
-records the route. On the web you change the state by hand in the trip
+records the route and can send it to a [Garmin watch](../watch/). On the web you change the state by hand in the trip
 detail, on the **Info a sdílení** (Info and sharing) tab.
 
 ## Track record

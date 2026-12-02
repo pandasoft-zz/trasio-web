@@ -79,6 +79,46 @@ Vyplň **Odkud jedeš?**, případně **Kam jedeš?**, a čas **Odjezdu**. Pak
 klikni na **Hledat spoje →** a vyber jedno spojení ze seznamu. U dopravy zpět
 ti Trasio nabídne odjezd **Spočítat z trasy** — odhad podle délky trasy.
 
+## Přeplánovat termín
+
+Chceš jet jindy, nebo spoj z plánu už nejede? Klikni v plánu na
+**Termín**. Otevře se **Přeplánovat termín**:
+
+1. Vyber nový den: **Dnes**, **Zítra**, **Sobota**, **Neděle**, **O týden
+   později**, nebo **Nový termín** a čas odjezdu. **Ponechat termín**
+   přepočítá jen spoje, které už nejedou.
+2. V části **Odkud a kam** můžeš změnit začátek a konec cesty, třeba
+   **Domov** místo místa z plánu, nebo **Zpět tamtéž**.
+3. Klikni na **Najít spoje**. Trasio vyhledá znovu každý spoj podle nového
+   dne a u každého napíše, co se stalo: **stejný spoj**, **nový spoj**,
+   **nejede**, nebo **zkontroluj** (jiná linka, jiný čas, víc přestupů).
+4. Spoje označené **zkontroluj** projdi a potvrď, nebo vyber jiný.
+5. Klikni na **Uložit**.
+
+Do uložení je to jen náhled. Plán dál platí s původními spoji. Jiné datum
+posune i další dny vícedenního výletu.
+
+## Itinerář
+
+![Itinerář: doprava tam, body trasy, mapa dne a výškový profil](../../../assets/screens/guide-itinerary.jpg)
+
+**Itinerář** je průběh výletu po dnech: doprava, body trasy, poznámky,
+mapa dne a výškový profil. Otevřeš ho tlačítkem **Itinerář** v plánu nebo
+v náhledu výletu v seznamu výletů. K bodům tu přidáš poznámku (**Přidat
+poznámku**) bez otevírání úprav plánu.
+
+![Tisk itineráře: šablona a obsah listů](../../../assets/screens/guide-itinerary-print.jpg)
+
+Tlačítkem **Tisk** vytvoříš PDF k vytištění. Vybereš šablonu:
+
+- **Mapa a průběh · A4** — každý den velká mapa, pak průběh,
+- **Kapesní · A5** — přeložená A4 do kapsy, jen to podstatné.
+
+Pak zvolíš, co má být na každé straně: **Mapa dne**, **Výškový profil**,
+**Poznámky bodů** a **Řádky na ruční poznámky**. **Vytvořit PDF** otevře
+listy k tisku a prohlížeč nabídne „Uložit jako PDF“. Spojení si před cestou
+vždy ověř i v jiném zdroji, jízdní řády se mění.
+
 ## Detail výletu
 
 V detailu výletu vidíš dny, dopravu, body trasy a výškový profil. Část
@@ -93,6 +133,13 @@ Tlačítka nahoře:
 Do kalendáře přidáš jen plán, který má dopravu na konkrétní datum.
 
 Trasio dává výletům štítky samo, třeba **Jednodenní**.
+
+### Fotky výletu
+
+V části **Fotky** přidáš k výletu vlastní fotky (**Přidat fotku**) s
+popiskem. Uvidí je každý, kdo vidí výlet. Fotky se zveřejňují pod licencí
+CC BY-SA 4.0 pod jménem, které zvolíš v Profilu (**Autor mých fotek**).
+Kolik fotek výlet může mít, záleží na úrovni účtu.
 
 ## Seznam výletů
 
@@ -111,8 +158,8 @@ Tlačítkem **Ze souboru** založíš výlet ze souboru GPX nebo KML.
 ## Na výletě
 
 Výlet začneš a dokončíš v [aplikaci pro Android](../android/), která
-trasu zaznamená. Na webu stav změníš ručně v detailu výletu na kartě
-**Info a sdílení**.
+trasu zaznamená a umí ji poslat do [hodinek Garmin](../watch/). Na webu
+stav změníš ručně v detailu výletu na kartě **Info a sdílení**.
 
 ## Záznam trasy
 

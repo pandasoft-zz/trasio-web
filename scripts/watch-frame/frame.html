@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+  Watch frame for the website images (docs/content.md, "Images").
+  A plain round watch, no brand, with a screen from the Connect IQ simulator
+  (screens/*.png, 454 × 454, round, transparent corners).
+
+  Serve this folder and open:
+    frame.html?screens=menu                 one watch
+    frame.html?screens=trips,journey,dep    a row of watches, the middle one in front
+    &zoom=1.6                               the size for the website images
+  Then take a screenshot of #stage with a transparent background
+  (Playwright: locator('#stage').screenshot({ omitBackground: true })).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watch frame</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  #stage { display: inline-flex; align-items: center; padding: 24px 40px 56px; }
+  .watch { width: 340px; flex: none; }
+  .watch svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .row .watch { width: 300px; }
+  .row .watch + .watch { margin-left: -56px; }
+  .row .watch.front { width: 360px; z-index: 2; }
+  .row .watch:not(.front) { z-index: 1; filter: brightness(.88); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  // The body is drawn at 600 × 820 units. The screen is a circle of r = 227
+  // (the 454 px of the screen shot), so the image keeps its pixels 1:1.
+  const CX = 300, CY = 410, SCREEN_R = 227;
+
+  function watch(screen, id) {
+    return `
+<svg viewBox="0 0 600 820" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <linearGradient id="strap${id}" x1="0" x2="1">
+      <stop offset="0" stop-color="#14251B"/><stop offset=".5" stop-color="#22402D"/><stop offset="1" stop-color="#14251B"/>
+    </linearGradient>
+    <linearGradient id="fadeTop${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="fadeBottom${id}" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="strapMask${id}">
+      <rect x="0" y="0" width="600" height="300" fill="url(#fadeTop${id})"/>
+      <rect x="0" y="520" width="600" height="300" fill="url(#fadeBottom${id})"/>
+    </mask>
+    <linearGradient id="case${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A9097"/><stop offset=".35" stop-color="#4A4F55"/>
+      <stop offset=".65" stop-color="#2A2D31"/><stop offset="1" stop-color="#6B7178"/>
+    </linearGradient>
+    <linearGradient id="bezel${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E3236"/><stop offset="1" stop-color="#0C0D0E"/>
+    </linearGradient>
+    <linearGradient id="button${id}" x1="0" x2="1">
+      <stop offset="0" stop-color="#3A3E43"/><stop offset=".6" stop-color="#8D939A"/><stop offset="1" stop-color="#4A4F55"/>
+    </linearGradient>
+    <linearGradient id="glare${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="screenClip${id}"><circle cx="${CX}" cy="${CY}" r="${SCREEN_R}"/></clipPath>
+    <filter id="shadow${id}" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#192E21" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <g mask="url(#strapMask${id})">
+    <path d="M170 0 H430 V200 H170 Z" fill="url(#strap${id})"/>
+    <path d="M170 820 H430 V620 H170 Z" fill="url(#strap${id})"/>
+    <g stroke="#0E1A13" stroke-width="2" opacity=".6">
+      <line x1="170" y1="70" x2="430" y2="70"/><line x1="170" y1="750" x2="430" y2="750"/>
+    </g>
+  </g>
+
+  <!-- buttons, under the case edge -->
+  <rect x="560" y="262" width="26" height="70" rx="10" fill="url(#button${id})" transform="rotate(-30 573 297)"/>
+  <rect x="560" y="488" width="26" height="70" rx="10" fill="url(#button${id})" transform="rotate(30 573 523)"/>
+  <g filter="url(#shadow${id})">
+    <!-- lugs: they hold the strap and stick out above and below the case -->
+    <path d="M160 230 L176 150 Q182 118 214 116 H386 Q418 118 424 150 L440 230 Z" fill="url(#case${id})"/>
+    <path d="M160 590 L176 670 Q182 702 214 704 H386 Q418 702 424 670 L440 590 Z" fill="url(#case${id})"/>
+    <!-- case -->
+    <circle cx="${CX}" cy="${CY}" r="270" fill="url(#case${id})"/>
+  </g>
+  <circle cx="${CX}" cy="${CY}" r="270" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  <!-- bezel and glass -->
+  <circle cx="${CX}" cy="${CY}" r="256" fill="url(#bezel${id})"/>
+  <circle cx="${CX}" cy="${CY}" r="256" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+  <circle cx="${CX}" cy="${CY}" r="240" fill="#000"/>
+  <image href="screens/${screen}.png" x="${CX - SCREEN_R}" y="${CY - SCREEN_R}" width="${SCREEN_R * 2}" height="${SCREEN_R * 2}" clip-path="url(#screenClip${id})"/>
+  <circle cx="${CX}" cy="${CY}" r="240" fill="url(#glare${id})"/>
+  <circle cx="${CX}" cy="${CY}" r="240" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+</svg>`;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const screens = (params.get('screens') || 'menu').split(',');
+  const stage = document.getElementById('stage');
+  // zoom=1.6 shows the front screen at about its own 454 px.
+  stage.style.zoom = params.get('zoom') || '1';
+  if (screens.length > 1) stage.classList.add('row');
+  const front = Math.floor(screens.length / 2);
+  screens.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'watch' + (screens.length > 1 && i === front ? ' front' : '');
+    div.innerHTML = watch(s, i);
+    stage.append(div);
+  });
+</script>
+</body>
+</html>

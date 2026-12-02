@@ -15,6 +15,12 @@ Tady vidíš svůj e-mail, **úroveň účtu** a kolik výletů máš uloženýc
 odhlásíš se (**Odhlásit se**). Úrovně popisuje kapitola
 [Začínáme](../getting-started/).
 
+**Autor mých fotek** určuje, pod jakým jménem se zveřejňují tvoje fotky
+míst a výletů: **Moje jméno**, nebo **Anonymně (uživatel Trasia)**. Volba
+platí pro všechny tvoje fotky, i pro starší.
+
+**Jazyk** přepne aplikaci do češtiny nebo angličtiny.
+
 ## Plánování
 
 | Nastavení | K čemu je |
@@ -23,7 +29,8 @@ odhlásíš se (**Odhlásit se**). Úrovně popisuje kapitola
 | **Okruh hledání zastávek** | Výchozí ochota dojít na zastávku při hledání spojení (výchozí 5 km). |
 | **Pohodové přestupy** | Minimální rezerva na přestup. Vyšší hodnota upřednostní spoje s klidnějším přestupem. |
 | **Oblíbený den výletu** | Den, pro který plánovač hledá orientační spoje (výchozí neděle). |
-| **Moje místa** | Až 5 míst, odkud nebo kam často jezdíš. Výchozí místo se předvyplní jako místo odjezdu. |
+| **Příprava před odchodem** | Čas, který potřebuješ, než vyjdeš. Hledání spojení začne o tolik později. |
+| **Moje místa** | Až 5 míst, odkud nebo kam často jezdíš. Výchozí místo se předvyplní jako místo odjezdu. U každého místa nastavíš vlastní **Přípravu při odchodu**, nebo necháš **Podle profilu**. |
 
 Změny ulož tlačítkem **Uložit**.
 
@@ -50,7 +57,9 @@ V **Co zahrnout** vybereš, co chceš stáhnout nebo nahrát:
 - **Výlety** — plány, absolvované i archivované výlety včetně záznamů GPS,
 - **Místa** — soukromá místa, tvoje návrhy míst a nahlášené chyby,
 - **Hodnocení a návštěvy** — hvězdičky, soukromé poznámky, navštívená místa
-  a místa, která chceš navštívit.
+  a místa, která chceš navštívit,
+- **Fotky** — fotky nahrané k místům a výletům. Jdou jen stáhnout, nahrání
+  ZIP je přeskočí.
 
 **Stáhnout ZIP** stáhne jeden soubor ZIP. Každý výlet má vlastní složku se
 soubory GPX, místa a hodnocení jsou v GeoJSON. Otevřeš je i v jiných

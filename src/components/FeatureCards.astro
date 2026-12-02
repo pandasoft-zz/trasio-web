@@ -1,0 +1,116 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { splitId } from '../i18n/content';
+import { localePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  pages: CollectionEntry<'features'>[];
+}
+
+const { lang, pages } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul class="cards">
+  {
+    pages.map((p) => (
+      <li>
+        <a class="card feature-card" href={localePath(lang, `features/${splitId(p.id).slug}/`)}>
+          <span class:list={['thumb', { cutout: p.data.hero.src.includes('/cut-') }]}>
+            <Image src={p.data.hero} alt="" widths={[360, 720]} sizes="(max-width: 700px) 100vw, 360px" />
+          </span>
+          <span class="text">
+            <span class="eyebrow">{p.data.eyebrow}</span>
+            <strong>{p.data.title}</strong>
+            <span class="desc">{p.data.description}</span>
+            <span class="more">
+              {t('features.more')} <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .feature-card:hover {
+    color: inherit;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: var(--color-forest);
+    overflow: hidden;
+  }
+
+  .thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .thumb.cutout :global(img) {
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px 22px;
+    flex: 1;
+  }
+
+  .text .eyebrow {
+    margin: 0;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+
+  .desc {
+    color: var(--color-text-secondary);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+</style>

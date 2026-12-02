@@ -17,6 +17,13 @@ saved trips). You can change your **Zobrazované jméno** (Display name) and
 sign out (**Odhlásit se**). The levels are in the chapter [Getting
 started](../getting-started/).
 
+**Autor mých fotek** (Author of my photos) sets the name under which your
+photos of places and trips are published: **Moje jméno** (My name) or
+**Anonymně (uživatel Trasia)** (Anonymous, Trasio user). The choice applies
+to all your photos, also to older ones.
+
+**Jazyk** (Language) switches the app between Czech and English.
+
 ## Plánování (Planning)
 
 | Setting | What it is for |
@@ -25,7 +32,8 @@ started](../getting-started/).
 | **Okruh hledání zastávek** (Stop search radius) | Default walking limit to a stop in journey search (default 5 km). |
 | **Pohodové přestupy** (Relaxed transfers) | Minimum time for a transfer. A higher value prefers journeys with calmer transfers. |
 | **Oblíbený den výletu** (Preferred trip day) | The day for which the planner looks for example journeys (default Sunday). |
-| **Moje místa** (My places) | Up to 5 places you often travel from or to. The default place is filled in as the departure. |
+| **Příprava před odchodem** (Prep time before you leave) | The time you need before you go out. The journey search starts this much later. |
+| **Moje místa** (My places) | Up to 5 places you often travel from or to. The default place is filled in as the departure. Each place can have its own **Příprava při odchodu** (Prep time when you leave), or keep **Podle profilu** (As in profile). |
 
 Save the changes with **Uložit** (Save).
 
@@ -55,7 +63,9 @@ In **Co zahrnout** (What to include) you pick what to download or upload:
 - **Místa** (Places) — private places, your place suggestions and the errors
   you reported,
 - **Hodnocení a návštěvy** (Ratings and visits) — stars, private notes,
-  visited places and places you want to visit.
+  visited places and places you want to visit,
+- **Fotky** (Photos) — photos you added to places and trips. Download only;
+  an upload of the ZIP skips them.
 
 **Stáhnout ZIP** (Download ZIP) downloads one ZIP file. Every trip has its own
 folder with GPX files; places and ratings are in GeoJSON. Other apps can open

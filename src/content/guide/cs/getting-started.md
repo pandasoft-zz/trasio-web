@@ -15,7 +15,10 @@ nenaplánuješ.
 ## Kde Trasio najdeš
 
 - **Web:** [app.gotrasio.cz](https://app.gotrasio.cz) — funguje v počítači i v mobilu.
-- **Android:** aplikace pro Android. Funguje i bez signálu.
+- **Android:** aplikace pro Android. Funguje i bez signálu. Viz
+  [Aplikace pro Android](../android/).
+- **Hodinky Garmin:** trasa, mapa, spojení a odjezdy na zápěstí, přes
+  aplikaci pro Android. Viz [Hodinky Garmin](../watch/).
 - **AI asistent:** MCP konektor pro Claude, ChatGPT a další. Viz
   [AI asistent (MCP)](../mcp/).
 

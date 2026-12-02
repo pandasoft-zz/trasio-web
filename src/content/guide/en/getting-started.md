@@ -18,7 +18,10 @@ screens, with a translation.
 ## Where to find Trasio
 
 - **Web:** [app.gotrasio.cz](https://app.gotrasio.cz) — works on a computer and on a phone.
-- **Android:** the Android app. It also works without signal.
+- **Android:** the Android app. It also works without signal. See
+  [Android app](../android/).
+- **Garmin watch:** the route, the map, journeys and departures on your
+  wrist, through the Android app. See [Garmin watch](../watch/).
 - **AI assistant:** the MCP connector for Claude, ChatGPT and others. See
   [AI assistant (MCP)](../mcp/).
 

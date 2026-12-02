@@ -1,0 +1,23 @@
+---
+// A short looping clip of the app (public/clips/<name>.mp4, poster .jpg).
+// It plays only while on screen (script in Base.astro); with reduced motion
+// it does not start by itself.
+interface Props {
+  name: string;
+  label: string;
+  phone?: boolean;
+  eager?: boolean;
+}
+
+const { name, label, phone = false, eager = false } = Astro.props;
+---
+
+<video
+  class:list={['clip', { phone }]}
+  src={`/clips/${name}.mp4`}
+  poster={`/clips/${name}.jpg`}
+  aria-label={label}
+  muted
+  loop
+  playsinline
+  preload={eager ? 'metadata' : 'none'}></video>
