@@ -92,9 +92,27 @@ What each clip does is in `scripts/clips/scenarios.mjs`. A clip is recorded
 2× and cut to `crop` (CSS pixels), or, with `camera: true`, edited by
 `scripts/clips/edit.py`: the scenario tells the camera where to look
 (`cam.focus(locator or [x, y, w, h], { zoom })`, `cam.wide()`) and where to
-fast forward (`cam.speed(4)` … `cam.speed(1)`), and the camera moves there
+fast forward (`cam.speed(8)` … `cam.speed(1)`), and the camera moves there
 smoothly. A clip in a page is about 700 px wide, so zoom to what the clip is
-about: a whole window is not readable at that size. A clip with
+about: a whole window is not readable at that size.
+
+Rules for a good edited clip:
+
+- **One story.** Start wide (where we are), go close to each step, end wide
+  on the result. The end fades into the first frame, so the loop has no jump.
+- **Slow, smooth camera.** A move takes 1–2 s of the clip, longer for a
+  bigger change, with soft start and stop; zoom changes at an even pace.
+  Fast forward does not make a move faster: moves use the clip's time.
+- **Still before acting.** After `cam.focus` wait until the move is done
+  (about 2 s) before the next click or move. `edit.py` warns when a move is
+  cut by the next one; then wait longer in the scenario.
+- **The click is in the shot.** Focus on a box that holds both the thing to
+  read and the button the pointer goes to.
+- **Time to read.** Hold about 2 s on a result; fast forward only the
+  waiting (search, loading), not what the viewer should see.
+- **Short.** About 15–25 s; drop a shot that only repeats the one before.
+
+A clip with
 `signIn: true` needs a signed-in session in `scripts/clips/.auth.json`
 (git-ignored):
 
