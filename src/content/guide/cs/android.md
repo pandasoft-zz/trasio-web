@@ -11,7 +11,7 @@ Aplikace pro Android má stejné části jako web: **Spojení**, **Výlety**,
 Na tabletu a v širokém okně je rozložení širší, se seznamem a detailem
 vedle sebe.
 
-<!-- TODO: odkaz na Google Play, až bude aplikace veřejně v obchodě. -->
+> **Beta program:** Aplikace pro Android a aplikace pro hodinky Garmin jsou zatím v beta programu. Do Google Play a Connect IQ Store je přidáme po skončení beta programu. Chceš se přidat? Napiš na [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Funguje i bez signálu
 

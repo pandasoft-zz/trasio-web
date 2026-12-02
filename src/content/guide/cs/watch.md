@@ -20,8 +20,6 @@ Trasiu: všechno jim posílá [aplikace pro Android](../android/) v telefonu.
   - **Odjezdy** — odjezdy z nejbližší zastávky,
   - **Spojení** — spojení do tvých Mých míst (domů, do práce), se
     zpožděním na příjezdu.
-![Menu Trasia v hodinkách a výběr cíle spojení](../../../assets/screens/cut-watch-menu.png)
-
 - **Datové pole Trasio** s mapou. Přidáš si ho na obrazovku aktivity
   Garmin (třeba Turistika nebo Chůze), takže mapu vidíš přímo během
   aktivity.
@@ -34,12 +32,12 @@ Záznam aktivity se ukládá do Garmin Connect.
 - Hodinky Garmin s Connect IQ 4.0 nebo novějším.
 - V telefonu aplikaci **Garmin Connect** a v ní spárované hodinky.
 - [Aplikaci Trasio pro Android](../android/) a přihlášení.
-- V hodinkách aplikaci **Trasio** a datové pole **Trasio** z Connect IQ
-  Store.
+- V hodinkách aplikaci **Trasio** a datové pole **Trasio** (zatím v beta
+  programu, viz níže).
 - Pro mapu v hodinkách staženou offline mapu v telefonu (**Mapa › Offline
   mapy**).
 
-<!-- TODO: odkazy na Trasio a datové pole Trasio v Connect IQ Store. -->
+> **Beta program:** Aplikace pro Android a aplikace pro hodinky Garmin jsou zatím v beta programu. Do Google Play a Connect IQ Store je přidáme po skončení beta programu. Chceš se přidat? Napiš na [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Nastavení
 
@@ -108,7 +106,7 @@ výlety. Výlet spuštěný z hodinek GPS v telefonu nezapne.
 |---|---|
 | **Garmin Connect v telefonu chybí nebo neodpovídá.** | Nainstaluj Garmin Connect a spáruj v něm hodinky. |
 | **Garmin Connect nezná žádné hodinky.** | Spáruj hodinky v aplikaci Garmin Connect a klepni na **Hledat znovu**. |
-| **Připojené · aplikace Trasio chybí** | Nainstaluj Trasio do hodinek z Connect IQ Store. |
+| **Připojené · aplikace Trasio chybí** | Nainstaluj do hodinek aplikaci Trasio. |
 | **Hodinky neodpověděly.** | Otevři Trasio na hodinkách a zkus to znovu. |
 | V hodinkách: **Telefon neodpovídá. Běží v něm Trasio?** | Zkontroluj, že jsou hodinky připojené k telefonu a Trasio v telefonu je přihlášené. |
 | V hodinkách: **Telefon není online** | Povol **Internet** v **Když je Trasio zavřené**. |

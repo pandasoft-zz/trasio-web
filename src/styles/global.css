@@ -361,10 +361,46 @@ video.clip.phone {
   border: 6px solid #0d1a12;
 }
 
-/* A cut-out image (src/assets/screens/cut-*.png) has its own shape. */
-.prose img[src*='/cut-'] {
+/* A cut-out image (src/assets/screens/cut-*.png) has its own shape. In a text
+   it is small, on the right, and the text flows around it. The row of
+   watches at the top of a page stays a header picture. */
+.prose img[src*='cut-'] {
   border: 0;
   border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.prose img[src*='cut-']:not([src*='lineup']) {
+  float: right;
+  width: min(40%, 300px);
+  height: auto;
+  margin: 0.3em 0 1em 1.5em;
+}
+
+.prose img[src*='cut-watch-map'] {
+  width: min(32%, 220px);
+}
+
+.prose img[src*='lineup'] {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin-inline: auto;
+}
+
+/* A new section starts below a floating picture. */
+.prose h2 {
+  clear: both;
+}
+
+@media (max-width: 640px) {
+  .prose img[src*='cut-']:not([src*='lineup']) {
+    float: none;
+    display: block;
+    width: min(70%, 260px);
+    margin: 1em auto;
+  }
 }
 
 .notice {

@@ -11,8 +11,6 @@ guide: watch
 
 ## The hiking map on your wrist
 
-![The watch with the Trasio hiking map: a route over Babí lom, contour lines and marked trails](../../../assets/screens/cut-watch-map.png)
-
 The watch has the same hiking map as Trasio: marked trails, contour lines,
 shaded relief and your route with its points. You move and zoom the map,
 and the dot shows where you are.
@@ -32,8 +30,6 @@ trips.
 
 ## The journey home without your phone
 
-![The Trasio menu on the watch and the choice of the journey's end: Home, Work](../../../assets/screens/cut-watch-menu.png)
-
 In **Transit** pick one of your places, for example home or work. The
 watch shows the best journey now: how far you walk, what you ride, where
 you change and when you arrive, with the delay.
@@ -51,3 +47,9 @@ The screens show the watch app in Czech.
 - on the phone, allow Trasio the location "all the time" and internet in
   the background. Without them the watch gets no journeys or departures
   while Trasio on the phone is closed.
+
+## Beta programme
+
+The Android app and the watch app are in a beta programme for now. We will
+add them to Google Play and the Connect IQ Store when the beta programme
+ends. Want to join? Write to [support@pandasoft.cz](mailto:support@pandasoft.cz).

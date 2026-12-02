@@ -34,7 +34,7 @@ const { Content } = await render(entry);
 const { title, eyebrow, description, hero, heroAlt, guide, clip, clipPhone } = entry.data;
 const guideHref = localePath(lang, `guide/${guide}/`);
 // A cut-out (cut-*.png) has its own shape and shadow, so it gets no frame.
-const cutout = hero.src.includes('/cut-');
+const cutout = hero.src.includes('cut-');
 ---
 
 <Base lang={lang} title={`${title} · Trasio`} description={description}>
@@ -183,19 +183,11 @@ const cutout = hero.src.includes('/cut-');
     font-size: 1.08rem;
   }
 
-  .feature-prose :global(img) {
+  /* Screenshots fill the text width; cut-outs float (global.css). */
+  .feature-prose :global(img:not([src*='cut-'])) {
     width: 100%;
     height: auto;
     box-shadow: var(--shadow-card);
-  }
-
-  .feature-prose :global(img[src*='/cut-']) {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    display: block;
-    max-width: 560px;
-    margin: 8px auto;
   }
 
   .howto {

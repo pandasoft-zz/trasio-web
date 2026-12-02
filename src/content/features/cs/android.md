@@ -36,3 +36,8 @@ uložíš do kalendáře, viz [Sdílení spoje a kalendář](../share-journey/).
 
 Trasu vyexportuješ do GPX nebo FIT. Starší záznamy naimportuješ ze Samsung
 Health. Na tabletu je rozložení širší, se seznamem a detailem vedle sebe.
+
+## Beta program
+
+Aplikace je zatím v beta programu. Do Google Play ji přidáme po skončení
+beta programu. Chceš se přidat? Napiš na [support@pandasoft.cz](mailto:support@pandasoft.cz).

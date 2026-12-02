@@ -11,8 +11,6 @@ guide: watch
 
 ## Turistická mapa na zápěstí
 
-![Hodinky s turistickou mapou Trasia: trasa přes Babí lom, vrstevnice a značené cesty](../../../assets/screens/cut-watch-map.png)
-
 V hodinkách máš stejnou turistickou mapu jako v Trasiu: značené trasy,
 vrstevnice, stínovaný reliéf a tvoji trasu s body. Mapu posouváš a
 přibližuješ, tečka ukazuje, kde jsi.
@@ -31,8 +29,6 @@ máš v hodinkách jako body trasy. Výlet můžeš spustit i z hodinek: v menu
 
 ## Spojení domů bez vytahování telefonu
 
-![Menu Trasia v hodinkách a výběr cíle spojení: Doma, Práce](../../../assets/screens/cut-watch-menu.png)
-
 V menu **Spojení** vybereš jedno ze svých míst, třeba **Doma** nebo
 **Práce**. Hodinky ukážou nejlepší spojení teď: kolik půjdeš pěšky, čím
 pojedeš, kde přestoupíš a kdy dorazíš, i se zpožděním.
@@ -46,3 +42,9 @@ pojedeš, kde přestoupíš a kdy dorazíš, i se zpožděním.
 - v telefonu staženou offline mapu,
 - v telefonu povolit Trasiu polohu „vždy“ a internet na pozadí. Bez toho
   hodinky na spojení a odjezdy neodpoví, když je Trasio v telefonu zavřené.
+
+## Beta program
+
+Aplikace pro Android i pro hodinky jsou zatím v beta programu. Do Google
+Play a Connect IQ Store je přidáme po skončení beta programu. Chceš se
+přidat? Napiš na [support@pandasoft.cz](mailto:support@pandasoft.cz).

@@ -15,12 +15,14 @@ nenaplánuješ.
 ## Kde Trasio najdeš
 
 - **Web:** [app.gotrasio.cz](https://app.gotrasio.cz) — funguje v počítači i v mobilu.
-- **Android:** aplikace pro Android. Funguje i bez signálu. Viz
+- **Android:** aplikace pro Android (beta). Funguje i bez signálu. Viz
   [Aplikace pro Android](../android/).
-- **Hodinky Garmin:** trasa, mapa, spojení a odjezdy na zápěstí, přes
+- **Hodinky Garmin** (beta): trasa, mapa, spojení a odjezdy na zápěstí, přes
   aplikaci pro Android. Viz [Hodinky Garmin](../watch/).
 - **AI asistent:** MCP konektor pro Claude, ChatGPT a další. Viz
   [AI asistent (MCP)](../mcp/).
+
+> **Beta program:** Aplikace pro Android a aplikace pro hodinky Garmin jsou zatím v beta programu. Do Google Play a Connect IQ Store je přidáme po skončení beta programu. Chceš se přidat? Napiš na [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Co jde bez přihlášení
 

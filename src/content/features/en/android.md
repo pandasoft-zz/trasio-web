@@ -39,3 +39,8 @@ calendar](../share-journey/).
 
 Export the route to GPX or FIT. Import older tracks from Samsung Health.
 On a tablet the layout is wider, with the list and the detail side by side.
+
+## Beta programme
+
+The app is in a beta programme for now. We will add it to Google Play when
+the beta programme ends. Want to join? Write to [support@pandasoft.cz](mailto:support@pandasoft.cz).

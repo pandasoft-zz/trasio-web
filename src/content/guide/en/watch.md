@@ -21,8 +21,6 @@ The pictures show the watch app in Czech.
   - **Departures** — departures from the nearest stop,
   - **Transit** — journeys to your My places (home, work), with the delay
     at arrival.
-![The Trasio menu on the watch and the choice of the journey's end](../../../assets/screens/cut-watch-menu.png)
-
 - **The Trasio data field** with a map. Add it to a screen of a Garmin
   activity (for example Hike or Walk), and you see the map during the
   activity.
@@ -35,12 +33,12 @@ The activity record goes to Garmin Connect.
 - A Garmin watch with Connect IQ 4.0 or newer.
 - The **Garmin Connect** app on the phone, with the watch paired in it.
 - The [Trasio Android app](../android/), signed in.
-- The **Trasio** app and the **Trasio** data field on the watch, from the
-  Connect IQ Store.
+- The **Trasio** app and the **Trasio** data field on the watch (in a beta
+  programme for now, see below).
 - For the map on the watch, an offline map downloaded on the phone
   (**Map › Offline maps**).
 
-<!-- TODO: links to the Trasio app and data field in the Connect IQ Store. -->
+> **Beta programme:** The Android app and the Garmin watch app are in a beta programme for now. We will add them to Google Play and the Connect IQ Store when the beta programme ends. Want to join? Write to [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Setup
 
@@ -112,7 +110,7 @@ GPS.
 |---|---|
 | Garmin Connect is missing or does not answer | Install Garmin Connect and pair the watch in it. |
 | Garmin Connect knows no watch | Pair the watch in the Garmin Connect app and search again. |
-| **Connected · the Trasio app is missing** | Install Trasio on the watch from the Connect IQ Store. |
+| **Connected · the Trasio app is missing** | Install the Trasio app on the watch. |
 | The watch did not answer | Open Trasio on the watch and try again. |
 | On the watch: **The phone does not answer. Is Trasio running on it?** | Check that the watch is connected to the phone and Trasio on the phone is signed in. |
 | On the watch: **The phone is not online** | Allow **Internet** in **While Trasio is closed**. |

@@ -13,11 +13,11 @@ guide: android
 
 ## Pošli spoj textem
 
+![Sdílení spoje textem a přidání spoje do kalendáře v aplikaci pro Android](../../../assets/screens/cut-android-share-calendar.png)
+
 Na otevřeném spojení klepni na **Sdílet**. Trasio připraví čitelný text,
 který funguje v každé aplikaci: WhatsApp, SMS, e-mail. Vybereš **Celou
 trasu** se všemi úseky, nebo **Jen odjezd a příjezd**.
-
-![Sdílení spoje textem a přidání spoje do kalendáře v aplikaci pro Android](../../../assets/screens/cut-android-share-calendar.png)
 
 ## Spoj do kalendáře
 

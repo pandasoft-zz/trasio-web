@@ -12,7 +12,7 @@ import Bot from '@lucide/astro/icons/bot';
 import MessageCircle from '@lucide/astro/icons/message-circle';
 import Base from '../../layouts/Base.astro';
 import JourneyBar from '../../components/JourneyBar.astro';
-import { APP_URL, langPaths, localePath, useTranslations, type Locale, type UiKey } from '../../i18n/ui';
+import { APP_URL, SUPPORT_EMAIL, langPaths, localePath, useTranslations, type Locale, type UiKey } from '../../i18n/ui';
 import webConnections from '../../assets/screens/web-connections.jpg';
 import webMap from '../../assets/screens/web-map.jpg';
 import tripDetail from '../../assets/screens/design-trip-detail.jpg';
@@ -59,6 +59,10 @@ const steps = [1, 2, 3, 4] as const;
           <a class="btn btn-ghost" href="#features">{t('home.hero.secondary')}</a>
         </div>
         <p class="note">{t('home.hero.note')}</p>
+        <p class="note beta">
+          <span class="beta-tag">Beta</span>
+          {t('home.hero.beta')} <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        </p>
       </div>
       <div class="hero-shot">
         <Image
@@ -349,6 +353,23 @@ const steps = [1, 2, 3, 4] as const;
     font-size: 0.9rem;
     color: var(--color-forest-text);
     opacity: 0.85;
+  }
+
+  .beta a {
+    color: #fff;
+  }
+
+  .beta-tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .hero-shot :global(img) {

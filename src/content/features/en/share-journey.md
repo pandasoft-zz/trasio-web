@@ -13,11 +13,11 @@ guide: android
 
 ## Send a journey as text
 
+![Sharing a journey as text and adding it to the calendar in the Android app](../../../assets/screens/cut-android-share-calendar.png)
+
 On an open journey tap **Share**. Trasio makes a readable text that works
 in any app: WhatsApp, SMS, e-mail. Pick **The whole route** with all legs,
 or **Only departure and arrival**.
-
-![Sharing a journey as text and adding it to the calendar in the Android app](../../../assets/screens/cut-android-share-calendar.png)
 
 ## A journey in the calendar
 

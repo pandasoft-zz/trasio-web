@@ -11,7 +11,7 @@ The Android app has the same parts as the web: **Journeys**, **Trips**,
 the web. On a tablet and in a wide window the layout is wider, with the list
 and the detail side by side.
 
-<!-- TODO: link to Google Play when the app is public in the store. -->
+> **Beta programme:** The Android app and the Garmin watch app are in a beta programme for now. We will add them to Google Play and the Connect IQ Store when the beta programme ends. Want to join? Write to [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Works without signal
 
