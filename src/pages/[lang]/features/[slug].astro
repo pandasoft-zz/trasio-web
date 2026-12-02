@@ -39,7 +39,7 @@ const cutout = hero.src.includes('cut-');
 
 <Base lang={lang} title={`${title} · Trasio`} description={description}>
   <section class="hero">
-    <div class="container hero-grid">
+    <div class:list={['container', 'hero-grid', { 'wide-media': clip && !clipPhone }]}>
       <div>
         <a class="eyebrow back" href={localePath(lang, 'features/')}>{eyebrow}</a>
         <h1>{title}</h1>
@@ -107,6 +107,12 @@ const cutout = hero.src.includes('cut-');
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 48px;
     align-items: center;
+  }
+
+  /* A clip gets more room, so its text stays readable. */
+  .hero-grid.wide-media {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr);
+    gap: 40px;
   }
 
   .hero h1 {

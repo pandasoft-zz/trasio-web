@@ -31,6 +31,9 @@ Někdy je papír lepší než telefon. Tlačítkem **Tisk** vytvoříš PDF:
 Vybereš, co na listech má být: mapa dne, výškový profil, poznámky bodů a
 řádky na vlastní poznámky.
 
+**Ukázka ke stažení:** [PDF A4 (1 MB)](/samples/itinerar-a4.pdf) ·
+[kapesní PDF A5 (0,6 MB)](/samples/itinerar-a5.pdf)
+
 ![Dialog Tisk itineráře s výběrem šablony a obsahu](../../../assets/screens/guide-itinerary-print.jpg)
 
 ## Spoj nejede? Přeplánuj termín

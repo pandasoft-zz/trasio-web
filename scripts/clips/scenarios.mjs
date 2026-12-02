@@ -41,6 +41,7 @@ const BABI_LOM = { to: '49.3051312,16.5761456', toLabel: 'rozhledna Babí lom' }
 export const scenarios = {
   journeys: {
     about: 'Journey from Brno to the Babí lom tower: walking at the end, results on the map',
+    crop: { x: 216, y: 0, w: 720, h: 750 },
     async setup(page) {
       const q = new URLSearchParams({ ...BABI_LOM, date: nextDay(6), time: '08:00' });
       await page.goto(`${APP}/connections?${q}`);
@@ -68,6 +69,7 @@ export const scenarios = {
 
   places: {
     about: 'Places: search, a place with its photo, links and "Spojení sem"',
+    crop: { x: 440, y: 0, w: 760, h: 750 },
     async setup(page) {
       await page.goto(`${APP}/places`);
       await page.getByTestId('places-page').waitFor();
@@ -90,6 +92,7 @@ export const scenarios = {
 
   stops: {
     about: 'A stop on the map: click it, live departures with delays (record it in the day)',
+    crop: { x: 216, y: 0, w: 720, h: 750 },
     async setup(page) {
       await page.goto(`${APP}/map?stop=${await stopId(page, 'Malinovského náměstí, Brno')}`);
       await page.getByRole('button', { name: 'Spojení sem' }).waitFor({ timeout: 20000 });
@@ -117,6 +120,7 @@ export const scenarios = {
 
   itinerary: {
     about: 'Itinerary of a public trip, then the print dialog and the A4 pages',
+    crop: { x: 230, y: 0, w: 980, h: 900 },
     viewport: { width: 1440, height: 900 },
     async setup(page) {
       await page.goto(`${APP}/itinerary?plan=deee7677-8add-49a6-847b-7b0a3ccdf94b`);
@@ -151,6 +155,7 @@ export const scenarios = {
 
   vehicles: {
     about: 'Live vehicles in Brno: turn the layer on, watch them move, open one',
+    crop: { x: 330, y: 0, w: 760, h: 750 },
     signIn: true,
     async setup(page) {
       await page.goto(`${APP}/map?stop=${await stopId(page, 'Malinovského náměstí, Brno')}`);
@@ -192,8 +197,9 @@ export const scenarios = {
 
   planning: {
     about: 'A new trip near Babí lom: four points, the route along paths, a name by the wand',
+    crop: { x: 228, y: 0, w: 920, h: 820 },
     signIn: true,
-    viewport: { width: 1440, height: 900 },
+    viewport: { width: 1280, height: 820 },
     async setup(page) {
       await page.goto(`${APP}/map`);
       await page.getByRole('button', { name: 'Nový výlet' }).waitFor({ timeout: 20000 });
@@ -203,7 +209,7 @@ export const scenarios = {
       await page.getByTestId('plan-panel').waitFor();
       await findMap(page);
       await page.evaluate(() => window.__m.fitBounds([[16.556, 49.274], [16.62, 49.316]], {
-        padding: { left: 560, right: 60, top: 60, bottom: 230 }, duration: 0,
+        padding: { left: 520, right: 160, top: 60, bottom: 230 }, duration: 0,
       }));
       await wait(page, 4000);
     },
@@ -231,29 +237,48 @@ export const scenarios = {
 
   reschedule: {
     about: 'Reschedule a plan to Saturday: every connection searched again, one to check',
+    camera: true,
     signIn: true,
     viewport: { width: 1440, height: 900 },
     async setup(page) {
       await openPlan(page, 'Pernštejn z Nedvědice');
       await wait(page, 2500);
     },
-    async run(page) {
-      await wait(page, 700);
+    async run(page, cam) {
+      // The plan, then close to its head with the Termín button.
+      await wait(page, 1300);
+      await cam.focus([230, 10, 480, 240], { zoom: 2.2 });
+      await wait(page, 1000);
       await point(page, page.getByTestId('plan-reschedule'));
-      await page.getByTestId('reschedule-dialog').waitFor();
-      await wait(page, 1500);
-      await point(page, page.getByTestId('reschedule-dialog').getByText('Sobota', { exact: true }));
+      const dialog = page.getByTestId('reschedule-dialog');
+      await dialog.waitFor();
+      await cam.focus(dialog, { pad: 12 });
+      await wait(page, 1600);
+      const db = await dialog.boundingBox();
+      await cam.focus([db.x, db.y, db.width, 330], { zoom: 2 });
+      await wait(page, 600);
+      await point(page, dialog.getByText('Sobota', { exact: true }));
       await wait(page, 900);
+      await cam.focus(page.getByTestId('reschedule-search'), { zoom: 2, pad: 160 });
+      await wait(page, 700);
       await point(page, page.getByTestId('reschedule-search'));
-      for (let i = 0; i < 30 && (await page.getByText('Hledám spoje').count()); i++) await wait(page, 500);
-      await wait(page, 2500);
+      // The search: the plan's transport cards, fast forward.
+      await cam.focus([230, 200, 480, 520], { zoom: 1.7 });
+      cam.speed(4);
+      for (let i = 0; i < 40 && (await page.getByText('Hledám spoje').count()); i++) await wait(page, 250);
+      cam.speed(1);
+      // The result: the tags of the connections.
+      await wait(page, 2800);
       await point(page, page.getByRole('button', { name: 'Potvrdit' }).first());
-      await wait(page, 3000);
+      await wait(page, 1600);
+      cam.wide();
+      await wait(page, 2000);
     },
   },
 
   sharing: {
     about: 'Sharing a trip: visibility, hide start and end, a new link',
+    crop: { x: 228, y: 0, w: 760, h: 900 },
     signIn: true,
     viewport: { width: 1440, height: 900 },
     async setup(page) {

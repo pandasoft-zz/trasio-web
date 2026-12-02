@@ -133,7 +133,8 @@ Then pick what goes on every page: **Mapa dne** (Map of the day),
 **Výškový profil** (Elevation profile), **Poznámky bodů** (Point notes) and
 **Řádky na ruční poznámky** (Lines for hand notes). **Vytvořit PDF**
 (Create PDF) opens the pages to print, and the browser offers "Save as
-PDF". Always check the connections in another source before you go,
+PDF" (see the [A4 sample](/samples/itinerar-a4.pdf) and the [pocket A5
+sample](/samples/itinerar-a5.pdf)). Always check the connections in another source before you go,
 timetables change.
 
 ## Trip detail

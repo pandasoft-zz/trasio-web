@@ -116,7 +116,8 @@ Tlačítkem **Tisk** vytvoříš PDF k vytištění. Vybereš šablonu:
 
 Pak zvolíš, co má být na každé straně: **Mapa dne**, **Výškový profil**,
 **Poznámky bodů** a **Řádky na ruční poznámky**. **Vytvořit PDF** otevře
-listy k tisku a prohlížeč nabídne „Uložit jako PDF“. Spojení si před cestou
+listy k tisku a prohlížeč nabídne „Uložit jako PDF“. Jak to vypadá, ukazuje
+[ukázka A4](/samples/itinerar-a4.pdf) a [kapesní A5](/samples/itinerar-a5.pdf). Spojení si před cestou
 vždy ověř i v jiném zdroji, jízdní řády se mění.
 
 ## Detail výletu

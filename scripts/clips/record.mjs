@@ -46,7 +46,8 @@ async function record(name) {
   if (sc.signIn && !fs.existsSync(AUTH)) throw new Error(`"${name}" needs ${AUTH}`);
   const { width, height } = sc.viewport ?? { width: 1200, height: 750 };
   // --lang: the date and time inputs of Chrome follow the browser language.
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--lang=cs-CZ'] });
+  // --force-device-scale-factor: without it the screencast frames are 1×.
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--lang=cs-CZ', '--force-device-scale-factor=2'] });
   const ctx = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
@@ -91,13 +92,37 @@ async function record(name) {
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: width * 2, maxHeight: height * 2 });
   const started = Date.now() / 1000;
-  await sc.run(page);
+  // The camera of an edited clip (edit.py): where to zoom, when to go wide,
+  // where to fast forward. Times use the screencast clock (seconds).
+  const events = [];
+  const now = () => Date.now() / 1000;
+  const cam = {
+    async focus(target, { zoom, pad = 24 } = {}) {
+      const b = Array.isArray(target) ? { x: target[0], y: target[1], width: target[2], height: target[3] } : await target.boundingBox();
+      if (b) events.push({ t: now(), type: 'focus', zoom, box: [b.x - pad, b.y - pad, b.width + 2 * pad, b.height + 2 * pad] });
+    },
+    wide() { events.push({ t: now(), type: 'wide' }); },
+    speed(factor) { events.push({ t: now(), type: 'speed', factor }); },
+  };
+  await sc.run(page, cam);
   const ended = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
   // Undo what the clip changed in the test account (not recorded).
   if (sc.cleanup) await sc.cleanup(page).catch((e) => console.warn(`${name}: cleanup failed: ${e.message}`));
   await browser.close();
   if (frames.length < 2) throw new Error(`"${name}": no frames`);
+
+  if (sc.camera) {
+    fs.mkdirSync(OUT, { recursive: true });
+    const frameW = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', frames[0].file]).toString().trim());
+    fs.writeFileSync(path.join(dir, 'edit.json'), JSON.stringify({
+      viewport: [width, height], scale: frameW / width, poster: sc.poster ?? 0.6,
+      frames: frames.map((f) => [path.basename(f.file), f.t]), end: Math.max(ended, frames.at(-1).t + 0.5), events,
+    }));
+    execFileSync('python', [path.join(HERE, 'edit.py'), dir, path.join(OUT, `${name}.mp4`), path.join(OUT, `${name}.jpg`)], { stdio: 'inherit' });
+    fs.rmSync(dir, { recursive: true, force: true });
+    return;
+  }
 
   // ffmpeg concat list: every frame lasts until the next one.
   const end = Math.max(ended, frames.at(-1).t + 0.5);
@@ -106,16 +131,24 @@ async function record(name) {
     .join('\n');
   fs.writeFileSync(path.join(dir, 'list.txt'), `${list}\nfile '${frames.at(-1).file.replaceAll('\\', '/')}'\n`);
   fs.mkdirSync(OUT, { recursive: true });
-  const outW = sc.outWidth ?? 1600;
+  // crop: { x, y, w, h } in CSS pixels — only the part where the action is,
+  // so the clip is readable at the size a page shows it (about 700 px wide).
+  // The screencast frames are not always 2×: measure them.
+  const frameW = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0', frames[0].file]).toString().trim());
+  const k = frameW / width;
+  const c = sc.crop ?? { x: 0, y: 0, w: width, h: height };
+  const even = (v) => 2 * Math.round((v * k) / 2);
+  const crop = `crop=${even(c.w)}:${even(c.h)}:${even(c.x)}:${even(c.y)}`;
+  const outW = sc.outWidth ?? Math.min(1600, even(c.w));
   const speed = sc.speed ?? 1;
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'),
-    '-vf', `setpts=PTS/${speed},fps=30,scale=${outW}:-2:flags=lanczos,format=yuv420p`,
+    '-vf', `${crop},setpts=PTS/${speed},fps=30,scale=${outW}:-2:flags=lanczos,format=yuv420p`,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(sc.crf ?? 24), '-movflags', '+faststart', '-an',
     path.join(OUT, `${name}.mp4`),
   ]);
   const posterFrame = frames[Math.min(frames.length - 1, Math.round((frames.length - 1) * (sc.poster ?? 1)))].file;
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', posterFrame, '-vf', `scale=${outW}:-2`, '-q:v', '4', path.join(OUT, `${name}.jpg`)]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', posterFrame, '-vf', `${crop},scale=${outW}:-2`, '-q:v', '4', path.join(OUT, `${name}.jpg`)]);
   fs.rmSync(dir, { recursive: true, force: true });
   const kb = Math.round(fs.statSync(path.join(OUT, `${name}.mp4`)).size / 1024);
   console.log(`${name}: ${frames.length} frames, ${(end - started).toFixed(1)} s, ${kb} kB`);

@@ -1,0 +1,98 @@
+---
+// Click a picture or a clip to see it big (PhotoSwipe): pictures in texts,
+// at the top of a page and on the homepage. A picture inside a link stays a
+// link. On a phone it can be zoomed with two fingers.
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div
+  id="zoom-texts"
+  hidden
+  data-close={t('zoom.close')}
+  data-zoom={t('zoom.zoom')}
+  data-error={t('zoom.error')}
+>
+</div>
+
+<script>
+  import PhotoSwipe from 'photoswipe';
+  import 'photoswipe/style.css';
+
+  const texts = (document.getElementById('zoom-texts') as HTMLElement).dataset;
+
+  /** The biggest picture of a srcset, with its size. */
+  function biggest(img: HTMLImageElement) {
+    let src = img.currentSrc || img.src;
+    let width = img.naturalWidth;
+    for (const part of (img.srcset || '').split(',')) {
+      const [url, w] = part.trim().split(/\s+/);
+      const n = parseInt(w ?? '', 10);
+      if (url && n > width) {
+        src = url;
+        width = n;
+      }
+    }
+    const height = Math.round((width * img.naturalHeight) / img.naturalWidth);
+    return { src, width, height, alt: img.alt };
+  }
+
+  function open(slide: object) {
+    const pswp = new PhotoSwipe({
+      dataSource: [slide],
+      bgOpacity: 0.92,
+      closeTitle: texts.close,
+      zoomTitle: texts.zoom,
+      errorMsg: texts.error,
+      showHideAnimationType: 'fade',
+    });
+    // A clip added as HTML does not start by itself.
+    const play = () => setTimeout(() => pswp.element?.querySelector('video')?.play().catch(() => {}), 50);
+    pswp.on('contentAppend', play);
+    pswp.on('openingAnimationEnd', play);
+    pswp.init();
+  }
+
+  const pictures = 'main .prose img, main .hero img, main .shot, main .phone, main .watch, main .hero-shot img';
+  for (const img of document.querySelectorAll<HTMLImageElement>(pictures)) {
+    if (img.closest('a')) continue;
+    img.classList.add('zoomable');
+    img.addEventListener('click', () => open(biggest(img)));
+  }
+
+  for (const video of document.querySelectorAll<HTMLVideoElement>('main video.clip')) {
+    video.classList.add('zoomable');
+    video.addEventListener('click', () => {
+      const big = Math.min(innerWidth * 0.94, (innerHeight * 0.9 * video.videoWidth) / video.videoHeight);
+      open({
+        html: `<div class="zoom-video"><video src="${video.currentSrc || video.src}" style="width:${Math.round(big)}px"
+          autoplay muted loop playsinline controls></video></div>`,
+      });
+    });
+  }
+</script>
+
+<style is:global>
+  .zoomable {
+    cursor: zoom-in;
+  }
+
+  .zoom-video {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .zoom-video video {
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: var(--radius-lg);
+  }
+</style>

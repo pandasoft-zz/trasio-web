@@ -32,6 +32,9 @@ Sometimes paper is better than a phone. **Print** makes a PDF:
 You pick what goes on the pages: the map of the day, the elevation
 profile, the point notes and lines for your own notes.
 
+**Samples to download:** [PDF A4 (1 MB)](/samples/itinerar-a4.pdf) ·
+[pocket PDF A5 (0.6 MB)](/samples/itinerar-a5.pdf)
+
 ![The Print the itinerary dialog with the template and the content](../../../assets/screens/guide-itinerary-print.jpg)
 
 ## A connection stopped running? Reschedule

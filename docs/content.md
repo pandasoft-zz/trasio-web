@@ -88,7 +88,13 @@ node scripts/clips/record.mjs --list
 node scripts/clips/record.mjs journeys stops
 ```
 
-What each clip does is in `scripts/clips/scenarios.mjs`. A clip with
+What each clip does is in `scripts/clips/scenarios.mjs`. A clip is recorded
+2× and cut to `crop` (CSS pixels), or, with `camera: true`, edited by
+`scripts/clips/edit.py`: the scenario tells the camera where to look
+(`cam.focus(locator or [x, y, w, h], { zoom })`, `cam.wide()`) and where to
+fast forward (`cam.speed(4)` … `cam.speed(1)`), and the camera moves there
+smoothly. A clip in a page is about 700 px wide, so zoom to what the clip is
+about: a whole window is not readable at that size. A clip with
 `signIn: true` needs a signed-in session in `scripts/clips/.auth.json`
 (git-ignored):
 
@@ -111,6 +117,18 @@ python scripts/clips/android.py share-journey android-offline
 The offline clip needs the map of Czechia downloaded in the app and the
 emulator location near Babí lom (`adb emu geo fix 16.5761 49.3051`). Record
 the stop and vehicle clips in the day, when more lines run.
+
+### Sample PDFs
+
+`public/samples/itinerar-a4.pdf` and `itinerar-a5.pdf` are the printed
+itinerary of the public stage trip "Vranov, smyčka – Česká":
+`node scripts/clips/sample-pdf.mjs`.
+
+### Zoom
+
+Pictures in texts, at the top of a page and on the homepage, and the clips,
+open big on a click (`src/components/Zoom.astro`, PhotoSwipe). A picture
+inside a link stays a link.
 
 ### Watch images
 
