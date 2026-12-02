@@ -143,8 +143,11 @@ async function record(name) {
   const speed = sc.speed ?? 1;
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'),
-    '-vf', `${crop},setpts=PTS/${speed},fps=30,scale=${outW}:-2:flags=lanczos,format=yuv420p`,
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(sc.crf ?? 24), '-movflags', '+faststart', '-an',
+    // The frames are full-range JPEG; a clip is BT.709, limited range, and
+    // says so, or browsers show it washed out.
+    '-vf', `${crop},setpts=PTS/${speed},fps=30,scale=${outW}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(sc.crf ?? 21), '-movflags', '+faststart', '-an',
+    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     path.join(OUT, `${name}.mp4`),
   ]);
   const posterFrame = frames[Math.min(frames.length - 1, Math.round((frames.length - 1) * (sc.poster ?? 1)))].file;

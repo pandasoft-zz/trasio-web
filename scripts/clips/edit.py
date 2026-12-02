@@ -96,7 +96,10 @@ def main(src, out_mp4, out_jpg):
     ff = subprocess.Popen([
         'ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
         '-s', f'{OUT_W}x{out_h}', '-r', str(FPS), '-i', '-',
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p',
+        # BT.709, limited range, and tagged: else browsers show it washed out.
+        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '23',
+        '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
         '-movflags', '+faststart', '-an', out_mp4,
     ], stdin=subprocess.PIPE)
     fi, loaded, img = 0, None, None
