@@ -8,13 +8,15 @@ import { localePath, useTranslations, type Locale } from '../i18n/ui';
 interface Props {
   lang: Locale;
   pages: CollectionEntry<'features'>[];
+  /** On a phone: one row per card, a small picture and the title only. */
+  compact?: boolean;
 }
 
-const { lang, pages } = Astro.props;
+const { lang, pages, compact = false } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<ul class="cards">
+<ul class:list={['cards', { compact }]}>
   {
     pages.map((p) => (
       <li>
@@ -112,5 +114,36 @@ const t = useTranslations(lang);
     padding-top: 8px;
     font-weight: 600;
     color: var(--color-primary);
+  }
+
+  @media (max-width: 640px) {
+    .compact {
+      gap: 12px;
+    }
+
+    .compact .feature-card {
+      flex-direction: row;
+    }
+
+    .compact .thumb {
+      flex: none;
+      width: 112px;
+      aspect-ratio: auto;
+    }
+
+    .compact .text {
+      justify-content: center;
+      gap: 2px;
+      padding: 14px 16px;
+    }
+
+    .compact strong {
+      font-size: 1.1rem;
+    }
+
+    .compact .desc,
+    .compact .more {
+      display: none;
+    }
   }
 </style>

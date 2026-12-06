@@ -3,7 +3,10 @@
 ## Landing page
 
 `src/pages/[lang]/index.astro`. Texts are the `home.*` keys in
-`src/i18n/ui.ts`.
+`src/i18n/ui.ts`. The homepage is short: the intro with the planning clip,
+the beta band, six feature cards (`highlights`: the feature pages it shows,
+in order), the Android app with the watch, the AI assistant in one row and
+open data in one paragraph. Details belong to the feature pages.
 
 ## Guide
 
@@ -61,12 +64,10 @@ line with the attribution in the app and the sources in
 
 | File | Source |
 |---|---|
-| `web-connections.jpg`, `web-map.jpg`, `mobile-connections.png` | Screenshots of app.gotrasio.cz (Playwright, 2× / 3× scale) |
+| `web-map.jpg` | Screenshot of app.gotrasio.cz (Playwright, 2× scale) |
 | `guide-*.jpg` | Screenshots of the stage app (trasio-stage.pandasoft.cz) with the test account, Playwright, 1280×800 at 2× scale (the trip list at 1440×900). The example trip is "Pernštejn z Nedvědice". The journey, stop and vehicle screenshots show live data, so take them again at a time when trains and trams run. |
 | `guide-itinerary*.jpg`, `cut-itinerary-sheets.png` | Stage app without sign-in, the public trip "Vranov, smyčka – Česká, železniční stanice", Czech UI (`localStorage.i18nextLng = 'cs'`), 1440×900 at 2×. The sheets are the first two pages of `/itinerary/print`, put side by side. |
 | `cut-watch-*.png` | Screens of the Garmin watch app in the Connect IQ simulator (Venu 4 45 mm, release build, Czech, metric, 24 h) in our own watch body, see below. |
-| `design-trip-detail.jpg` | `trasio/docs/design_handoff_vylety/screenshots/` |
-| `design-stage-points.png` | `trasio/docs/design_handoff_body_etapy/screenshots/` (cropped) |
 | `design-android-place.png` | `trasio-android/docs/design_handoff_android_v2/screenshots/` (cropped) |
 
 A file named `cut-*.png` is a cut-out with a transparent background. Pages

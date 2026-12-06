@@ -1,25 +1,17 @@
 ---
+// The homepage: what Trasio is, the beta band, six features with links to
+// their pages, the trip with a phone and a watch, the AI assistant, open data.
+// Details live on the feature pages (src/content/features).
 import { Image } from 'astro:assets';
-import CalendarRange from '@lucide/astro/icons/calendar-range';
-import MapPin from '@lucide/astro/icons/map-pin';
-import Route from '@lucide/astro/icons/route';
 import Check from '@lucide/astro/icons/check';
-import Watch from '@lucide/astro/icons/watch';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Mountain from '@lucide/astro/icons/mountain';
-import TrainFront from '@lucide/astro/icons/train-front';
 import Bot from '@lucide/astro/icons/bot';
-import MessageCircle from '@lucide/astro/icons/message-circle';
 import Base from '../../layouts/Base.astro';
-import JourneyBar from '../../components/JourneyBar.astro';
 import BetaBand from '../../components/BetaBand.astro';
+import Clip from '../../components/Clip.astro';
+import FeatureCards from '../../components/FeatureCards.astro';
+import { featuresIn, splitId } from '../../i18n/content';
 import { APP_URL, langPaths, localePath, useTranslations, type Locale, type UiKey } from '../../i18n/ui';
-import webConnections from '../../assets/screens/web-connections.jpg';
-import webMap from '../../assets/screens/web-map.jpg';
-import tripDetail from '../../assets/screens/design-trip-detail.jpg';
-import stagePoints from '../../assets/screens/design-stage-points.png';
-import mobileConnections from '../../assets/screens/mobile-connections.png';
-import androidPlace from '../../assets/screens/design-android-place.png';
 import watchMap from '../../assets/screens/cut-watch-map.png';
 
 export const getStaticPaths = langPaths;
@@ -27,25 +19,16 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Locale;
 const t = useTranslations(lang);
 
-const pillars = [
-  { icon: CalendarRange, key: 'plan', href: '#plan', main: true },
-  { icon: MapPin, key: 'places', href: '#places', main: false },
-  { icon: Route, key: 'journeys', href: '#journeys', main: false },
-] as const;
+// The features on the homepage, in this order; the rest are on features/.
+const highlights = ['planning', 'itinerary', 'journeys', 'vehicles', 'places', 'watch'];
+const features = await featuresIn(lang);
+const cards = highlights.map((slug) => features.find((f) => splitId(f.id).slug === slug)!).filter(Boolean);
 
-const openProjects = [
-  { icon: Mountain, key: 'map', href: 'https://pandasoft-zz.github.io/CzechTouristMap/' },
-  { icon: TrainFront, key: 'motis', href: 'https://github.com/motis-project/motis' },
+const roadBullets = ['b1', 'b2', 'b3'].map((b) => `home.road.${b}` as UiKey);
+const openLinks = [
+  { key: 'home.open.map.link', href: 'https://pandasoft-zz.github.io/CzechTouristMap/' },
+  { key: 'home.open.motis.link', href: 'https://github.com/motis-project/motis' },
 ] as const;
-
-const planBullets = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map((b) => `home.plan.${b}` as UiKey);
-const placeBullets = ['b1', 'b2', 'b3', 'b4'].map((b) => `home.places.${b}` as UiKey);
-const journeyBullets = ['b1', 'b2', 'b3'].map((b) => `home.journeys.${b}` as UiKey);
-const androidBullets = ['b1', 'b2', 'b3'].map((b) => `home.android.${b}` as UiKey);
-const mcpBullets = ['b1', 'b2', 'b3', 'b4'].map((b) => `home.mcp.${b}` as UiKey);
-const mcpQuestions = ['q1', 'q2', 'q3'].map((q) => `home.mcp.${q}` as UiKey);
-const MCP_URL = 'https://app.gotrasio.cz/mcp';
-const steps = [1, 2, 3, 4] as const;
 ---
 
 <Base lang={lang} title={t('home.title')}>
@@ -62,15 +45,7 @@ const steps = [1, 2, 3, 4] as const;
         <p class="note">{t('home.hero.note')}</p>
       </div>
       <div class="hero-shot">
-        <Image
-          src={webMap}
-          alt={t('home.hero.alt')}
-          widths={[640, 960, 1440, 2000]}
-          sizes="(max-width: 960px) 100vw, 640px"
-          class="shot"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <Clip name="planning" label={t('home.hero.clip')} eager />
       </div>
     </div>
   </section>
@@ -80,70 +55,27 @@ const steps = [1, 2, 3, 4] as const;
   <section class="section" id="features">
     <div class="container">
       <div class="section-head">
-        <h2>{t('home.pillars.title')}</h2>
-        <p class="lead">{t('home.pillars.lead')}</p>
+        <h2>{t('home.features.title')}</h2>
+        <p class="lead">{t('home.features.lead')}</p>
       </div>
-      <ul class="pillars">
-        {
-          pillars.map(({ icon: Icon, key, href, main }) => (
-            <li>
-              <a class:list={['card', 'pillar', { main }]} href={href}>
-                <span class="pillar-icon">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                {main && <span class="pillar-badge">{t('home.pillar.plan.badge')}</span>}
-                <h3>{t(`home.pillar.${key}.title`)}</h3>
-                <p>{t(`home.pillar.${key}.text`)}</p>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section feature" id="plan">
-    <div class="container feature-grid">
-      <div>
-        <span class="eyebrow">{t('home.plan.eyebrow')}</span>
-        <h2>{t('home.plan.title')}</h2>
-        <p class="lead">{t('home.plan.text')}</p>
-        <ul class="checks">
-          {
-            planBullets.map((k) => (
-              <li>
-                <Check size={18} aria-hidden="true" />
-                {t(k)}
-              </li>
-            ))
-          }
-        </ul>
-        <a class="more" href={localePath(lang, 'features/itinerary/')}>
-          {t('home.plan.more')} <ArrowRight size={18} aria-hidden="true" />
+      <FeatureCards lang={lang} pages={cards} compact />
+      <p class="all">
+        <a class="more" href={localePath(lang, 'features/')}>
+          {t('features.all')} <ArrowRight size={18} aria-hidden="true" />
         </a>
-      </div>
-      <div class="stack">
-        <Image src={tripDetail} alt={t('home.plan.alt')} widths={[640, 925]} sizes="(max-width: 960px) 100vw, 620px" class="shot" />
-        <Image
-          src={stagePoints}
-          alt={t('home.plan.altPoints')}
-          widths={[300, 600]}
-          sizes="280px"
-          class="shot stack-over"
-        />
-      </div>
+      </p>
     </div>
   </section>
 
-  <section class="section feature places" id="places">
-    <div class="container feature-grid reverse">
+  <section class="section road">
+    <div class="container road-grid">
       <div>
-        <span class="eyebrow">{t('home.places.eyebrow')}</span>
-        <h2>{t('home.places.title')}</h2>
-        <p class="lead">{t('home.places.text')}</p>
+        <span class="badge">{t('home.road.badge')}</span>
+        <h2>{t('home.road.title')}</h2>
+        <p class="lead">{t('home.road.text')}</p>
         <ul class="checks">
           {
-            placeBullets.map((k) => (
+            roadBullets.map((k) => (
               <li>
                 <Check size={18} aria-hidden="true" />
                 {t(k)}
@@ -151,159 +83,50 @@ const steps = [1, 2, 3, 4] as const;
             ))
           }
         </ul>
+        <p class="links">
+          <a class="more" href={localePath(lang, 'features/android/')}>
+            {t('home.road.android')} <ArrowRight size={18} aria-hidden="true" />
+          </a>
+          <a class="more" href={localePath(lang, 'features/watch/')}>
+            {t('home.road.watch')} <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </p>
       </div>
-      <div class="phones">
-        <Image src={androidPlace} alt={t('home.places.alt')} widths={[280, 560]} sizes="280px" class="phone" />
+      <div class="devices">
+        <Clip name="android-offline" label={t('home.road.altPhone')} phone />
+        <Image src={watchMap} alt={t('home.road.altWatch')} widths={[240, 480]} sizes="220px" class="watch" />
       </div>
     </div>
   </section>
 
-  <section class="section feature dark" id="journeys">
-    <div class="container feature-grid">
-      <div>
-        <span class="eyebrow">{t('home.journeys.eyebrow')}</span>
-        <h2>{t('home.journeys.title')}</h2>
-        <p class="lead">{t('home.journeys.text')}</p>
-        <ul class="checks">
-          {
-            journeyBullets.map((k) => (
-              <li>
-                <Check size={18} aria-hidden="true" />
-                {t(k)}
-              </li>
-            ))
-          }
-        </ul>
-        <JourneyBar />
-        <a class="more" href={localePath(lang, 'features/journeys/')}>
-          {t('home.journeys.more')} <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-      <Image
-        src={webConnections}
-        alt={t('home.journeys.alt')}
-        widths={[640, 1280, 2000]}
-        sizes="(max-width: 960px) 100vw, 620px"
-        class="shot"
-      />
-    </div>
-  </section>
-
-  <section class="section" id="how">
+  <section class="section slim">
     <div class="container">
-      <div class="section-head">
-        <h2>{t('home.together.title')}</h2>
-        <p class="lead">{t('home.together.lead')}</p>
-      </div>
-      <ol class="steps">
-        {
-          steps.map((n) => (
-            <li>
-              <span class="step-no">{n}</span>
-              <h3>{t(`home.step${n}.title`)}</h3>
-              <p>{t(`home.step${n}.text`)}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+      <a class="card ai" href={localePath(lang, 'features/ai/')}>
+        <span class="ai-icon"><Bot size={28} aria-hidden="true" /></span>
+        <span class="ai-text">
+          <span class="eyebrow">{t('home.mcp.badge')}</span>
+          <strong>{t('home.mcp.title')}</strong>
+          <span>{t('home.mcp.short')}</span>
+        </span>
+        <span class="more">{t('home.mcp.more')} <ArrowRight size={18} aria-hidden="true" /></span>
+      </a>
 
-  <section class="section feature places" id="ai">
-    <div class="container feature-grid">
-      <div>
-        <span class="eyebrow">{t('home.mcp.badge')}</span>
-        <h2>{t('home.mcp.title')}</h2>
-        <p class="lead">{t('home.mcp.text')}</p>
-        <ul class="checks">
-          {
-            mcpBullets.map((k) => (
-              <li>
-                <Check size={18} aria-hidden="true" />
-                {t(k)}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="card mcp">
-        <p class="mcp-label">
-          <Bot size={20} aria-hidden="true" />
-          {t('home.mcp.examples')}
+      <div class="open">
+        <p>
+          <strong>{t('home.open.title')}.</strong>{' '}{t('home.open.short')}
         </p>
-        <ul class="mcp-questions">
+        <p class="links">
           {
-            mcpQuestions.map((k) => (
-              <li>
-                <MessageCircle size={18} aria-hidden="true" />
-                <span>{t(k)}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mcp-label">{t('home.mcp.connect')}</p>
-        <code class="mcp-url">{MCP_URL}</code>
-        <p class="mcp-clients">{t('home.mcp.clients')}</p>
-        <a class="btn btn-ghost" href={localePath(lang, 'guide/mcp/')}>
-          {t('home.mcp.link')} <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section feature dark">
-    <div class="container feature-grid reverse">
-      <div>
-        <span class="badge">{t('home.android.badge')}</span>
-        <h2>{t('home.android.title')}</h2>
-        <p class="lead">{t('home.android.text')}</p>
-        <ul class="checks">
-          {
-            androidBullets.map((k) => (
-              <li>
-                <Check size={18} aria-hidden="true" />
-                {t(k)}
-              </li>
-            ))
-          }
-        </ul>
-        <p class="wearables">
-          <Watch size={20} aria-hidden="true" />
-          <span>{t('home.android.wearables')}</span>
-        </p>
-        <a class="more" href={localePath(lang, 'features/watch/')}>
-          {t('home.android.watchLink')} <ArrowRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-      <div class="phones with-watch">
-        <Image src={mobileConnections} alt={t('home.android.altWeb')} widths={[280, 560]} sizes="280px" class="phone" />
-        <Image src={watchMap} alt={t('home.android.altWatch')} widths={[240, 480]} sizes="240px" class="watch" />
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container open card">
-      <div class="open-head">
-        <div>
-          <h2>{t('home.open.title')}</h2>
-          <p>{t('home.open.text')}</p>
-        </div>
-        <a class="btn btn-ghost" href={localePath(lang, 'licenses/')}>{t('home.open.link')}</a>
-      </div>
-      <div class="open-projects">
-        {
-          openProjects.map((p) => (
-            <div class="open-project">
-              <p.icon size={24} aria-hidden="true" />
-              <h3>{t(`home.open.${p.key}.title` as UiKey)}</h3>
-              <p>{t(`home.open.${p.key}.text` as UiKey)}</p>
-              <a href={p.href}>
-                {t(`home.open.${p.key}.link` as UiKey)} <ArrowRight size={16} aria-hidden="true" />
+            openLinks.map((l) => (
+              <a href={l.href}>
+                {t(l.key)} <ArrowRight size={16} aria-hidden="true" />
               </a>
-            </div>
-          ))
-        }
+            ))
+          }
+          <a href={localePath(lang, 'licenses/')}>
+            {t('home.open.link')} <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -321,14 +144,14 @@ const steps = [1, 2, 3, 4] as const;
   .hero {
     background: var(--color-forest);
     color: var(--color-on-forest);
-    padding: 56px 0 80px;
+    padding: 56px 0 72px;
     overflow: hidden;
   }
 
   .hero-grid,
-  .feature-grid {
+  .road-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: 48px;
     align-items: center;
   }
@@ -354,107 +177,56 @@ const steps = [1, 2, 3, 4] as const;
     opacity: 0.85;
   }
 
-  .hero-shot :global(img) {
+  .hero-shot :global(video.clip) {
+    margin: 0;
     border-color: var(--color-forest-active);
   }
 
-  /* Three pillars; the first one (trip planning) is the main one. */
-  .pillars {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 20px;
+  .all {
+    margin: 28px 0 0;
+    text-align: center;
   }
 
-  .pillar {
-    display: block;
-    height: 100%;
-    padding: 28px;
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 0.15s, transform 0.15s;
+  /* A link to a feature page. */
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
   }
 
-  .pillar:hover {
-    color: inherit;
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-  }
-
-  .pillar p {
-    color: var(--color-text-secondary);
-    margin: 0;
-  }
-
-  .pillar.main {
+  /* On the trip: the Android app and the Garmin watch. */
+  .road {
     background: var(--color-forest);
-    border-color: var(--color-forest);
     color: var(--color-on-forest);
   }
 
-  .pillar.main h3 {
-    color: #fff;
-    font-size: 1.4rem;
+  .road-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .pillar.main p {
+  .road h2 {
+    color: #fff;
+  }
+
+  .road .lead,
+  .road .checks {
     color: var(--color-forest-text);
   }
 
-  .pillar-icon {
-    display: inline-flex;
-    width: 48px;
-    height: 48px;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-md);
-    background: var(--color-primary-light);
-    color: var(--color-primary);
-    margin-bottom: 16px;
-  }
-
-  .pillar.main .pillar-icon {
-    background: var(--color-accent);
+  .road .more {
     color: #fff;
   }
 
-  .pillar-badge {
+  .badge {
     display: inline-block;
-    margin-left: 12px;
-    padding: 2px 10px;
+    padding: 4px 12px;
     border-radius: var(--radius-pill);
     background: var(--color-forest-active);
-    font-size: 0.8rem;
-    font-weight: 600;
-    vertical-align: super;
-  }
-
-  .feature .reverse > div:first-child {
-    order: 2;
-  }
-
-  .places {
-    background: var(--color-primary-light);
-  }
-
-  .dark {
-    background: var(--color-forest);
     color: var(--color-on-forest);
-  }
-
-  .dark h2 {
-    color: #fff;
-  }
-
-  .dark .lead,
-  .dark .checks {
-    color: var(--color-forest-text);
-  }
-
-  .dark :global(.shot) {
-    border-color: var(--color-forest-active);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
   }
 
   .checks {
@@ -463,20 +235,6 @@ const steps = [1, 2, 3, 4] as const;
     margin: 24px 0 0;
     display: grid;
     gap: 10px;
-    color: var(--color-text-secondary);
-  }
-
-  /* Link to the feature page under a section. */
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 24px;
-    font-weight: 600;
-  }
-
-  .dark .more {
-    color: #fff;
   }
 
   .checks li {
@@ -491,231 +249,116 @@ const steps = [1, 2, 3, 4] as const;
     color: var(--color-accent);
   }
 
-  /* Trip detail with the stage points card over its corner. */
-  .stack {
-    position: relative;
-    padding-bottom: 80px;
-  }
-
-  .stack :global(.stack-over) {
-    position: absolute;
-    right: -16px;
-    bottom: 0;
-    width: min(240px, 42%);
-  }
-
-  .phones {
+  .links {
     display: flex;
-    justify-content: center;
-  }
-
-  .phones :global(.phone) {
-    width: min(280px, 70%);
-    border-radius: 28px;
-    border: 6px solid #0d1a12;
-    box-shadow: var(--shadow-float);
-    background: #fff;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 24px 0 0;
   }
 
   /* The phone with the watch (hiking map) over its lower corner. */
-  .with-watch {
+  .devices {
     position: relative;
-    padding-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 32px;
   }
 
-  .with-watch :global(.watch) {
+  .devices :global(video.clip.phone) {
+    width: min(260px, 62%);
+    margin: 0 110px 0 0;
+    border-color: #0d1a12;
+  }
+
+  .devices :global(.watch) {
     position: absolute;
-    right: max(0px, calc(50% - 250px));
+    right: max(0px, calc(50% - 240px));
     bottom: 0;
-    width: min(220px, 46%);
+    width: min(200px, 44%);
     height: auto;
     filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
   }
 
-  .with-watch :global(.phone) {
-    margin-right: 120px;
+  /* The AI assistant in one row, then open data in one paragraph. */
+  .slim {
+    padding-bottom: 32px;
   }
 
-  .steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .ai {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 24px 28px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
   }
 
-  .steps p {
-    color: var(--color-text-secondary);
+  .ai:hover {
+    color: inherit;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
   }
 
-  .step-no {
+  .ai-icon {
     display: inline-flex;
-    width: 36px;
-    height: 36px;
+    width: 56px;
+    height: 56px;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    background: var(--color-accent);
-    color: #fff;
-    font-family: var(--font-display);
-    font-weight: 800;
-    margin-bottom: 12px;
-    box-shadow: 0 0 0 4px #fff;
-  }
-
-  .badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--color-forest-active);
-    color: var(--color-on-forest);
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .wearables {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    margin-top: 28px;
-    padding: 14px 16px;
-    border: 1px solid var(--color-forest-active);
     border-radius: var(--radius-md);
-    color: var(--color-forest-text);
-    font-size: 0.95rem;
-  }
-
-  .wearables :global(svg) {
-    flex: none;
-    margin-top: 2px;
-    color: var(--color-accent);
-  }
-
-  /* AI assistant (MCP): example questions and the connector address. */
-  .mcp {
-    padding: 28px;
-    display: grid;
-    gap: 14px;
-    justify-items: start;
-  }
-
-  .mcp-label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  .mcp-label :global(svg) {
+    background: var(--color-primary-light);
     color: var(--color-primary);
   }
 
-  .mcp-questions {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 8px;
-    display: grid;
-    gap: 10px;
-    width: 100%;
-  }
-
-  .mcp-questions li {
+  .ai-text {
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    padding: 12px 14px;
-    border-radius: var(--radius-md);
-    background: var(--color-primary-light);
-  }
-
-  .mcp-questions :global(svg) {
-    flex: none;
-    margin-top: 3px;
-    color: var(--color-accent);
-  }
-
-  .mcp-url {
-    display: block;
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: var(--radius-md);
-    background: var(--color-forest);
-    color: #fff;
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-  }
-
-  .mcp-clients {
-    margin: 0;
+    flex-direction: column;
+    gap: 4px;
     color: var(--color-text-secondary);
-    font-size: 0.95rem;
+  }
+
+  .ai-text .eyebrow {
+    margin: 0;
+  }
+
+  .ai-text strong {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-text);
+  }
+
+  .ai .more {
+    color: var(--color-primary);
   }
 
   .open {
-    padding: 32px;
-  }
-
-  .open-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
   }
 
   .open p {
     margin: 0;
     color: var(--color-text-secondary);
-    max-width: 60ch;
+    max-width: 75ch;
   }
 
-  .open .btn {
-    color: var(--color-primary);
-  }
-
-  .open-projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 24px;
-    margin-top: 32px;
-    padding-top: 32px;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .open-project {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
-    color: var(--color-primary);
-  }
-
-  .open-project h3 {
-    margin: 4px 0 0;
-    font-size: 1.15rem;
+  .open strong {
     color: var(--color-text);
   }
 
-  .open-project a {
+  .open .links a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: auto;
-    padding-top: 4px;
     font-weight: 600;
-    color: var(--color-primary);
   }
 
   .cta {
     text-align: center;
-    padding: 0 0 clamp(56px, 8vw, 96px);
+    padding: 24px 0 clamp(56px, 8vw, 96px);
   }
 
   .cta p {
@@ -724,30 +367,22 @@ const steps = [1, 2, 3, 4] as const;
 
   @media (max-width: 960px) {
     .hero-grid,
-    .feature-grid {
+    .road-grid {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .feature .reverse > div:first-child {
-      order: 0;
-    }
-
-    .pillars {
-      grid-template-columns: 1fr;
-    }
-
-    .steps {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .stack :global(.stack-over) {
-      right: 0;
     }
   }
 
-  @media (max-width: 560px) {
-    .steps {
-      grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    .ai {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .ai .more {
+      grid-column: 1 / -1;
+    }
+
+    .devices :global(video.clip.phone) {
+      margin-right: 70px;
     }
   }
 </style>
