@@ -4,7 +4,7 @@ description: Base maps, layers, the filter, stop departures and live vehicles.
 order: 5
 ---
 
-![Trasio hiking map with stops](../../../assets/screens/web-map.jpg)
+![The Trasio hiking map near Babí lom: hiking trails, places, stations and the search and filter panel](../../../assets/screens/guide-map.jpg)
 
 ## Base map
 
