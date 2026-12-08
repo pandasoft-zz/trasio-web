@@ -6,8 +6,8 @@ order: 1
 group: trip
 clip: android-offline
 clipPhone: true
-hero: ../../../assets/screens/design-android-place.png
-heroAlt: "Android app: place detail"
+hero: ../../../assets/screens/cut-android-map.png
+heroAlt: "Android app: the offline hiking map and a route near Babí lom"
 guide: android
 ---
 

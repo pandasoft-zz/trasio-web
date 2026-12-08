@@ -4,7 +4,7 @@ description: Trasio on your phone, also without signal. Track recording, export 
 order: 9
 ---
 
-![Android app: place detail](../../../assets/screens/design-android-place.png)
+![Android app: the offline hiking map and a route near Babí lom](../../../assets/screens/cut-android-map.png)
 
 The Android app has the same parts as the web: **Journeys**, **Trips**,
 **Map**, **Places** and **Profile**. You sign in with the same account as on

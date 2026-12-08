@@ -68,7 +68,7 @@ line with the attribution in the app and the sources in
 | `guide-*.jpg` | Screenshots of the stage app (trasio-stage.pandasoft.cz) with the test account, Playwright, 1280×800 at 2× scale (the trip list at 1440×900). The example trip is "Pernštejn z Nedvědice". The journey, stop and vehicle screenshots show live data, so take them again at a time when trains and trams run. |
 | `guide-itinerary*.jpg`, `cut-itinerary-sheets.png` | Stage app without sign-in, the public trip "Vranov, smyčka – Česká, železniční stanice", Czech UI (`localStorage.i18nextLng = 'cs'`), 1440×900 at 2×. The sheets are the first two pages of `/itinerary/print`, put side by side. |
 | `cut-watch-*.png` | Screens of the Garmin watch app in the Connect IQ simulator (Venu 4 45 mm, release build, Czech, metric, 24 h) in our own watch body, see below. |
-| `design-android-place.png` | `trasio-android/docs/design_handoff_android_v2/screenshots/` (cropped) |
+| `cut-android-map.png` | The poster of the clip `android-offline` (emulator) in a plain phone body with a transparent background. |
 
 A file named `cut-*.png` is a cut-out with a transparent background. Pages
 show it without a frame (`.prose img[src*='/cut-']`).

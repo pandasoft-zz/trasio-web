@@ -6,8 +6,8 @@ order: 1
 group: trip
 clip: android-offline
 clipPhone: true
-hero: ../../../assets/screens/design-android-place.png
-heroAlt: "Aplikace pro Android: detail místa"
+hero: ../../../assets/screens/cut-android-map.png
+heroAlt: "Aplikace pro Android: offline turistická mapa a trasa u Babího lomu"
 guide: android
 ---
 

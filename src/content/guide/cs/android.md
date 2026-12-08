@@ -4,7 +4,7 @@ description: Trasio v telefonu, i bez signálu. Záznam trasy, export a hodinky.
 order: 9
 ---
 
-![Aplikace pro Android: detail místa](../../../assets/screens/design-android-place.png)
+![Aplikace pro Android: offline turistická mapa a trasa u Babího lomu](../../../assets/screens/cut-android-map.png)
 
 Aplikace pro Android má stejné části jako web: **Spojení**, **Výlety**,
 **Mapa**, **Místa** a **Profil**. Přihlásíš se stejným účtem jako na webu.
