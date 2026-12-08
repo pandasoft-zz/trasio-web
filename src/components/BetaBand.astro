@@ -1,0 +1,86 @@
+---
+// A wide band: the Android app and the Garmin watch app are in a beta
+// programme, with the support e-mail to join.
+import Mail from '@lucide/astro/icons/mail';
+import { SUPPORT_EMAIL, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<section class="beta-band" aria-label={t('beta.label')}>
+  <div class="container beta-grid">
+    <span class="beta-word" aria-hidden="true">Beta</span>
+    <div>
+      <p class="beta-title">{t('beta.title')}</p>
+      <p class="beta-text">{t('beta.text')}</p>
+    </div>
+    <a class="btn beta-btn" href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t('beta.subject'))}`}>
+      <Mail size={18} aria-hidden="true" />
+      {SUPPORT_EMAIL}
+    </a>
+  </div>
+</section>
+
+<style>
+  .beta-band {
+    background: var(--color-accent);
+    color: #fff;
+    padding: 28px 0;
+  }
+
+  .beta-grid {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .beta-word {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .beta-title {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+
+  .beta-text {
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .beta-btn {
+    background: #fff;
+    color: var(--color-accent-dark);
+    white-space: nowrap;
+  }
+
+  .beta-btn:hover {
+    background: var(--color-accent-light);
+    color: var(--color-accent-dark);
+  }
+
+  @media (max-width: 860px) {
+    .beta-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .beta-btn {
+      justify-self: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

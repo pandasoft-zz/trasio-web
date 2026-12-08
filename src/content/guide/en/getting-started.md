@@ -12,15 +12,20 @@ with stops you can walk to.
 Trasio works only in the Czech Republic. The map, public transport journeys
 and places cover only Czechia. You cannot plan a trip abroad in it.
 
-The app is in Czech for now. This guide uses the Czech names of buttons and
-screens, with a translation.
+The app has a Czech and an English UI. This guide uses the Czech names of
+buttons and screens, with a translation.
 
 ## Where to find Trasio
 
 - **Web:** [app.gotrasio.cz](https://app.gotrasio.cz) — works on a computer and on a phone.
-- **Android:** the Android app. It also works without signal.
+- **Android:** the Android app (beta). It also works without signal. See
+  [Android app](../android/).
+- **Garmin watch** (beta): the route, the map, journeys and departures on your
+  wrist, through the Android app. See [Garmin watch](../watch/).
 - **AI assistant:** the MCP connector for Claude, ChatGPT and others. See
   [AI assistant (MCP)](../mcp/).
+
+> **Beta programme:** The Android app and the Garmin watch app are in a beta programme for now. We will add them to Google Play and the Connect IQ Store when the beta programme ends. Want to join? Write to [support@pandasoft.cz](mailto:support@pandasoft.cz).
 
 ## Without an account
 

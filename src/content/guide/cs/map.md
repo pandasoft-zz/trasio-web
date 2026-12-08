@@ -4,7 +4,7 @@ description: Podkladové mapy, vrstvy, filtr, zastávky s odjezdy a vozidla v re
 order: 5
 ---
 
-![Turistická mapa Trasia se zastávkami](../../../assets/screens/web-map.jpg)
+![Turistická mapa Trasia u Babího lomu: turistické trasy, místa, stanice a panel Hledání a filtr](../../../assets/screens/guide-map.jpg)
 
 ## Podkladová mapa
 

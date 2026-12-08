@@ -35,6 +35,14 @@ a co už máš za sebou.
 Ostatní uvidí jen průměr ze všech hodnocení. Tvoje návštěvy a poznámky
 vidíš jen ty.
 
+### Fotky místa
+
+Místa mají fotky. Část pochází z Wikimedia Commons, část od uživatelů.
+Kliknutím fotku zvětšíš. Vlastní fotku přidáš tlačítkem **Přidat fotku**.
+Jen vlastní fotky: zveřejní se pod licencí CC BY-SA 4.0 pod jménem, které
+zvolíš v Profilu (**Autor mých fotek**). Fotka veřejného místa se ukáže, až
+ji schválí správce.
+
 ## Moje místa
 
 Karta **Moje místa** v části **Místa** má tyto seznamy:
