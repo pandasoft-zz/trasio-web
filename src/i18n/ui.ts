@@ -70,7 +70,7 @@ const cs = {
   'home.road.altWatch': 'Hodinky Garmin s turistickou mapou Trasia a trasou',
   'home.mcp.short': 'Připoj Trasio do Clauda, ChatGPT nebo jiného asistenta. Navrhne a uloží plán výletu, najde spojení a prohledá tvoje výlety.',
   'home.mcp.more': 'Víc o AI asistentovi',
-  'home.open.short': 'Jízdní řády, mapa i výšková data pocházejí z otevřených zdrojů a celý systém běží na svobodném softwaru. Co postavíme sami, dáváme zpátky jako open source.',
+  'home.open.short': 'Jízdní řády, mapa i výšková data pocházejí z otevřených zdrojů a Trasio stojí na svobodném softwaru. Naši turistickou mapu Czech Tourist Map vydáváme jako open source.',
 
   'home.open.title': 'Postaveno na otevřených datech',
   'home.open.map.link': 'Czech Tourist Map',
@@ -182,7 +182,7 @@ const en: Record<UiKey, string> = {
   'home.road.altWatch': 'A Garmin watch with the Trasio hiking map and a route',
   'home.mcp.short': 'Connect Trasio to Claude, ChatGPT or another assistant. It plans and saves a trip, finds journeys and searches your trips.',
   'home.mcp.more': 'More about the AI assistant',
-  'home.open.short': 'Timetables, the map and elevation data come from open sources, and the whole system runs on free software. What we build ourselves, we give back as open source.',
+  'home.open.short': 'Timetables, the map and elevation data come from open sources, and Trasio is built on free software. Our hiking map, Czech Tourist Map, is open source.',
 
   'home.open.title': 'Built on open data',
   'home.open.map.link': 'Czech Tourist Map',
