@@ -39,6 +39,13 @@ export const data: LicenseItem[] = [
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
   },
   {
+    name: 'ČÚZK — Ortofoto',
+    url: 'https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer',
+    use: { cs: 'Letecká mapa (ortofoto) Česka.', en: 'Aerial photo map (orthophoto) of Czechia.' },
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  {
     name: 'Copernicus DEM',
     url: 'https://spacedata.copernicus.eu/',
     use: { cs: 'Výšková data mimo pokrytí Sonny.', en: 'Elevation data outside the Sonny coverage.' },
