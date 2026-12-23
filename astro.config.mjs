@@ -16,6 +16,13 @@ export default defineConfig({
     // the language, see src/pages/index.astro.
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
+  vite: {
+    build: {
+      // Vite's default writes media queries as (width<=820px). Browsers from
+      // before 2023 do not know that and drop every phone style.
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14', 'ios14'],
+    },
+  },
   integrations: [
     sitemap({
       // The root page only redirects to a language, so it is not listed.
