@@ -41,9 +41,12 @@ Průvodce hlídá v den výletu tvoje spoje. S polohou pozná i to, že:
 - je před tebou bod s poznámkou nebo místo, které chceš navštívit,
 - jdeš delší dobu mimo trasu.
 
-Polohu čte jen od chvíle, kdy máš vyrazit na první spoj, do konce cesty, a jen
-v okamžicích, kdy ji potřebuje. Vezme poslední známou polohu, nebo si vyžádá
-jedno přibližné určení. Nikam ji neukládá.
+Polohu čte jen od chvíle, kdy máš vyrazit na první spoj, do konce cesty.
+V okamžiku, kdy ji potřebuje, vezme poslední známou polohu, nebo si vyžádá
+jedno přibližné určení. Když klepneš na **Vyrážím**, zjišťuje polohu asi
+jednou za minutu, většinou bez GPS, a po celou dobu je vidět jeho oznámení.
+Nikam ji neukládá. Když ti ujede spoj, pošle ji na server jako začátek hledání
+jiného spojení.
 
 ## Co funguje bez polohy
 

@@ -45,8 +45,11 @@ knows that:
 - you have been off the route for a longer time.
 
 It reads the location only from the time to leave for the first ride to the
-end of the journey, and only at the moments it needs it. It takes the last
-known location, or asks for one approximate fix. It does not store it.
+end of the journey. At the moment it needs it, it takes the last known
+location, or asks for one approximate fix. When you tap **Vyrážím** (Setting
+out), it reads the location about once a minute, mostly without the GPS, and
+its notification shows all the time. It does not store it. When you miss a
+ride, it sends it to the server as the start of a search for another journey.
 
 ## What works without the location
 
