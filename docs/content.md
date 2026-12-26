@@ -16,6 +16,11 @@ name in every language is the same page. The guide uses the Czech names of
 buttons from the app (`trasio/apps/web/src/i18n/cs.json`); the English guide
 adds a translation in brackets, because the app is Czech only for now.
 
+The page `location` ("Poloha v aplikaci") and the privacy policy say what
+the Android app uses the location for. Every change of such a purpose in the
+app changes both (ADR 005 of `trasio-android`). Google Play links
+`/en/legal/privacy/`.
+
 ## Feature pages
 
 One Markdown file per feature and language in `src/content/features/<lang>/`

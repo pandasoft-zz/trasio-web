@@ -54,7 +54,8 @@ Hodinky**. Poslední volbu si aplikace pamatuje.
 
 Pro záznam v telefonu povol aplikaci **přesnou polohu**. Záznam běží jen v
 telefonu, kde jsi výlet začal. Výlet spuštěný na webu, z hodinek nebo na
-jiném telefonu GPS v tomto telefonu nezapne.
+jiném telefonu GPS v tomto telefonu nezapne. K čemu dalšímu aplikace polohu
+používá a jak ji vypneš, je v kapitole [Poloha v aplikaci](../location/).
 
 ### Přerušený záznam
 
