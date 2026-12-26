@@ -12,16 +12,21 @@ Each purpose has its own switch, and none is on from the start.
 | What for | What to allow | Where to turn it on |
 |---|---|---|
 | **Map** and search from my location | While using the app | The button **Moje poloha** (My location) |
-| **Trip record** | While using the app, **precise location** | **Začít výlet** (Start trip) |
+| **Track record** | While using the app, **precise location** | **Nahrávat teď** (Record now) |
 | **Watch** | **Allow all the time** | **Profil › Hodinky** (Profile › Watch) |
-| **Guide on the way** | **Allow all the time** | **Profil › Asistent cesty › Poloha pro průvodce** (Profile › Trip assistant › Location for the guide) |
+| **Guide on the way** and the record of a stage that starts by itself | **Allow all the time**, for the record **precise location** | **Profil › Asistent cesty › Poloha pro průvodce** (Profile › Trip assistant › Location for the guide) |
 
-## Trip record
+## Track record
 
-The record runs from **Začít výlet** (Start trip) to **Dokončit výlet**
-(Finish trip), also with the screen off. The notification **Právě jdeš**
-(Walking now) shows all the time. The record is saved with the trip and
-copied to your account.
+Each stage of a trip has its own record. With **Poloha pro průvodce**
+(Location for the guide) on, it starts by itself on the days of the trip
+when you set out on a stage, and ends by itself at the end of the stage.
+Without it, you start the record with **Nahrávat teď** (Record now).
+
+The record runs also with the app closed and the screen off. A notification
+shows all the time, and you can end the record in it. The record is saved
+with the stage and copied to your account. A record you drop does not start
+by itself again.
 
 When you take a planned ride during the trip, the record pauses by itself.
 The ride stays marked in it, but it does not count as walked kilometres. Turn
@@ -48,14 +53,15 @@ It reads the location only from the time to leave for the first ride to the
 end of the journey. At the moment it needs it, it takes the last known
 location, or asks for one approximate fix. When you tap **Vyrážím** (Setting
 out), it reads the location about once a minute, mostly without the GPS, and
-its notification shows all the time. It does not store it. When you miss a
-ride, it sends it to the server as the start of a search for another journey.
+its notification shows all the time. The guide does not store it; only the
+record of a stage is stored. When you miss a ride, it sends it to the server as the start of a search for another journey.
 
 ## What works without the location
 
 - Planning, journey search, the offline map and trips in the phone.
 - Reminders, the time to leave, getting off and transfers. The assistant
   goes by the timetable and delays, it only does not know where you are.
+  You start the record of a stage by hand.
 - The map and the route on the watch. For departures and journeys the watch
   finds the location by itself, which takes longer.
 
