@@ -54,7 +54,9 @@ The app remembers your last choice.
 
 To record on the phone, give the app the **precise location**. Only the
 phone where you started the trip records. A trip started on the web, from
-the watch or on another phone does not turn on the GPS of this phone.
+the watch or on another phone does not turn on the GPS of this phone. What
+else the app uses the location for, and how to turn it off, is in the chapter
+[Location in the app](../location/).
 
 ### A cut recording
 
